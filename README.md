@@ -1,5 +1,7 @@
 # Pokémon DAS Bridge
 
+> **Em desenvolvimento na main** — o mestre pode abrir **Atores → Criar Pokémon** para buscar uma forma, ajustar o nível e conferir a ficha antes de criar. Veja os [testes e limites](docs/Resultados-G1-G2.md). O manifesto público abaixo ainda instala a versão 0.1.1, sem o gerador.
+
 ![Foundry VTT 14](https://img.shields.io/badge/Foundry_VTT-14.371-663399) ![D&D 5e](https://img.shields.io/badge/dnd5e-6.1.2-922B21) [![Release](https://img.shields.io/github/v/release/henriquebot/Pokemon-5e-DAS-Bridge)](https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest)
 
 Selecione um golpe na HUD do DAS e clique no alvo no mapa. O Bridge ajusta a mira e o alcance de golpes compatíveis do Pokémon 5e. O DAS e o sistema D&D 5e resolvem as rolagens, os custos e os pontos de vida.

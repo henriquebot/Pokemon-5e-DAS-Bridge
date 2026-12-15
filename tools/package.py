@@ -16,6 +16,7 @@ assert m["download"] == f"{base}/releases/download/{tag}/pokemon-das-bridge.zip"
 assert m["changelog"] == f"{base}/releases/tag/{tag}"
 files = ["module.json", *sorted(p.relative_to(root).as_posix()
                                 for p in (root / "scripts").glob("*.mjs"))]
+files.extend(m["styles"])
 assert m["esmodules"] and set(m["esmodules"]) <= set(files)
 (out / "module.json").write_bytes(raw)
 archive = out / "pokemon-das-bridge.zip"

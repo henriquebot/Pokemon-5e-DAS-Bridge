@@ -1,5 +1,9 @@
 # G14 • Pokémon DAS Bridge
 
+**Implementação após a8170af.** G1 e G2 estão na main de desenvolvimento e instalados no G14. A versão pública permanece 0.1.1. Consulte [resultados e limites](Resultados-G1-G2.md) antes de continuar. Para abrir o gerador, use Atores → Criar Pokémon como mestre. A prévia lê o índice de biografias sob demanda e carrega as dependências da forma escolhida. Os componentes de execução são scripts/*.mjs e scripts/generator.css.
+
+Use `node --test`, `python tools/catalog.py` e `python tools/package.py`. O roteiro de leitura tools/validate-g14.mjs requer o módulo atualizado. Para G3/G4, reaproveitar progression.mjs, recommend.mjs e o histórico de flags descrito no relatório. Não chamar a criação sobre um ator existente. Próxima prioridade de combate é testar com jogador em sessão autorizada. Preservar o histórico abaixo.
+
 **Atualização de planejamento · 15/12/2026.** Combate P0 parcial. A [Fase 1.5](Gerador-Pokemon-Fase-1.5.md) está especificada, ainda sem implementação. Consulte o [plano de execução e testes](Validacao-Gerador-Fase-1.5.md) e comece por P0, G1 e G2. Reutilize o mesmo cálculo nos passos G3 e G4. Nenhuma mudança de versão ou do laboratório nesta revisão.
 
 Somente localhost:30014, g14-pokemon-5e. Foundry 14.371, D&D 6.1.2, pokemon5e 0.13.0, Core 0.304.0, HUD 0.45.0, Animations 0.19.0, Rulepack 0.8.18. Versão de laboratório 0.1.0, distribuição pública 0.1.1 com a mesma mecânica. Instalado em Foundry-G14/Data/modules/pokemon-das-bridge. ZIP para extração nessa pasta, com module.json na raiz.

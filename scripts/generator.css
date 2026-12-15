@@ -1,0 +1,43 @@
+.pdb-builder .window-content{padding:0;overflow:hidden}
+.pdb-shell{--ink:#192d41;--teal:#00685f;display:grid;grid-template-columns:29% 1fr;grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0;flex:1;background:#f4f6f8;color:var(--ink);font:14px/1.45 system-ui;container-type:inline-size}
+.pdb-shell :is(aside,article){min-width:0;overflow:auto;padding:18px;scrollbar-width:thin}
+.pdb-shell aside{background:#142d40;color:#e7f6f6;display:flex;flex-direction:column;gap:12px}
+.pdb-shell nav{overflow:auto}
+.pdb-shell :is(button,input,select){font:inherit;color:var(--ink);background:white;border:1px solid #c3ced5;border-radius:7px;min-width:0;height:34px;padding:4px 9px;box-shadow:none}
+.pdb-shell :is(input,select):not([type=checkbox]){width:100%}
+.pdb-shell :is(button,input,select):focus-visible{outline:3px solid #de932a;outline-offset:1px}
+.pdb-shell button:hover{background:#ddf5ec;color:#005248}
+.pdb-shell nav button{display:block;width:100%;text-align:left;height:auto;border:none;border-radius:6px;background:transparent;color:white;font-weight:650;padding:9px}
+.pdb-shell nav button:hover,.pdb-shell nav button:focus{background:#225565}
+.pdb-shell small{font-size:11px;font-weight:600;letter-spacing:.06em}
+.pdb-shell aside small{color:#9edbd3}
+.pdb-shell nav small:last-child{display:block}
+.pdb-shell :is(header,footer,.pdb-vitals){display:flex;align-items:center;gap:14px}
+.pdb-shell header img{width:84px;height:84px;border:0;object-fit:contain;background:#deeee9;border-radius:50%}
+.pdb-shell :is(h2,h3){font-family:inherit;color:var(--ink);font-weight:750;text-shadow:none;margin:8px 0}
+.pdb-shell .pdb-grid,.pdb-shell .pdb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;align-items:end;margin:12px 0}
+.pdb-shell aside .pdb-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.pdb-shell .pdb-stats{grid-template-columns:repeat(6,minmax(0,1fr));text-align:center}
+.pdb-stats div{background:#e0e8ef;padding:7px 0;border-radius:6px;font-size:12px}
+.pdb-stats b{display:block;font-size:18px}
+.pdb-shell .pdb-vitals{color:var(--teal);flex-wrap:wrap}
+.pdb-shell :is(summary,label){font-weight:600;font-size:13px}
+.pdb-shell summary{cursor:pointer;padding:10px 0}
+.pdb-shell details{border-top:1px solid #cad6df}
+.pdb-shell .pdb-row{padding:12px 14px;margin:8px 0;border:1px solid #d5dfe7;border-left:4px solid #148676;border-radius:9px;background:white}
+.pdb-shell .pdb-alert{padding:8px 12px;background:#fff1d9;color:#81420b;border-radius:5px}
+.pdb-shell footer{grid-column:1/-1;background:white;padding:12px 18px;border-top:1px solid #cad6df;flex-wrap:wrap}
+.pdb-shell footer span{flex:1;font-size:12px}
+.pdb-shell button[data-op=save],button.pdb-open{background:#00685f;color:white;font-weight:700;padding-inline:14px}
+.pdb-shell button:disabled{opacity:.48}
+.pdb-shell nav button[aria-pressed=true]{background:#17665f;border-left:3px solid #8ff4ce}
+.pdb-shell article label{display:block}
+.pdb-shell article input[type=checkbox]{height:18px;vertical-align:middle}
+.pdb-shell nav{flex:1;min-height:0}
+.pdb-shell aside :is(input,select){flex-shrink:0}
+@container(max-width:680px){
+ .pdb-shell article,.pdb-shell aside{grid-column:1/-1}
+ .pdb-shell[data-page=detail] aside,.pdb-shell:not([data-page=detail]) article{display:none}
+ .pdb-shell .pdb-stats{grid-template-columns:repeat(3,1fr)}
+ .pdb-shell footer{gap:5px}
+}

@@ -1,4 +1,6 @@
 import {ID,identify} from "./rules.mjs";
+import {registerBuilder} from "./generator.mjs";
+Hooks.once("init",registerBuilder);
 import {sync,restore,listen,equipmentButton} from "./equipment.mjs";
 import {registerUse,hud} from "./use.mjs";
 registerUse();

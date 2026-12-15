@@ -1,5 +1,14 @@
 # Backlog incremental v2 | Pokémon DAS Bridge
 
+## Incremento após a8170af • [evidências no G14](Resultados-G1-G2.md)
+
+| Etapa | Entregue | Pendente |
+|---|---|---|
+| P0 | Reserva e cancelamento em token sintético, erro contra CA 80 com um PP, revalidação do item na cobrança, capacidade por Extra Move. | Sessão real de jogador, desvios de geometria e políticas para 21 destinos especiais. |
+| G1 | Prévia por forma e UUID, evolução de PV por média, marcos e índice local. 1.140 formas verificadas no mínimo e 16.863 pares de PV sem melhoria. | Conferir exceções com efeitos externos e identidade de imports antigos. |
+| G2 | Criação do mestre e integração HUD verificadas em cópias. Busca, filtros, perfil, distribuição, travas, prévia de custos e recomendações. | Ampliar talentos além dos 18 com política de criação, curadoria de itens e classificação de utilidades. Testar permissões em cliente jogador. |
+| G3/G4 | Cálculos e histórico preparados. | Progressão incremental, transações de inventário, reconciliação, evolução e reversão. |
+
 ## Evidência G14 • 0.1.0 • 15/12/2026
 
 |ID|Resultado observado|Limites e próximos testes|

@@ -1,4 +1,4 @@
-import {ID,identify,plan} from "./rules.mjs";
+import {ID,identify,plan,slotsFor} from "./rules.mjs";
 const timers=new Map();
 const moves=a=>a.items.filter(identify);
 export async function sync(actor,apply=false) {
@@ -48,11 +48,12 @@ export function equipmentButton(bar) {
     async onClick(actor) {
       const current=moves(actor), pending=await sync(actor);
       const names=pending.map(c=>foundry.utils.escapeHTML(actor.items.get(c._id).name)).join(", ");
-      const crowded=current.filter(i=>i.system.identifier!=="struggle").length>4;
+      const slots=slotsFor(actor);
+      const crowded=current.filter(i=>i.system.identifier!=="struggle").length>slots;
       const action=await foundry.applications.api.DialogV2.wait({
         window:{title:"Pokémon DAS Bridge · equipamento"},
         content:"<p>Equipar agora: "+(names||"nenhuma mudança")+".</p><p>Sincronização por ator. Escolhas manuais são preservadas. Struggle é extra.</p>"+
-          (crowded?"<p>Mais de quatro golpes. Escolha os ativos na ficha.</p>":""),
+          (crowded?"<p>Mais de "+slots+" golpes. Escolha os ativos na ficha.</p>":""),
         buttons:[
           {action:"enable",label:"Ativar e sincronizar"},
           {action:"disable",label:"Desligar"},

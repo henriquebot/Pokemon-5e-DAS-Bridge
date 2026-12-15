@@ -19,6 +19,9 @@ function prepare(a) {
 function validate(a,usage,message) {
   const item=a.item, rule=identify(item)?.acts[a.id];
   if(!rule) return;
+  const current=item.actor.items.get(item.id);
+  if(item.id && (!current || !identify(current) || !current.isOwner ||
+    (!current.system.equipped && current.system.identifier!=="struggle"))) return deny("Golpe alterado ou em reserva.");
   if(rule.intent && rule.intent!=="single") return false;
   if(!rule.intent && (a.target.template?.type || a.activation?.type==="reaction" ||
     (a.type!=="attack" && (a.range.units==="self" || a.target.affects.type!=="creature")))) return;

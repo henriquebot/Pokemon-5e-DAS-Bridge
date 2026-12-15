@@ -3,7 +3,7 @@
 Use Node.js 24 e Python 3.11 ou superior. Nenhuma dependência externa é necessária para testar e montar o ZIP.
 
 ```sh
-node --test tests/bridge.test.mjs
+node --test
 python tools/catalog.py
 python tools/package.py
 ```

@@ -1,4 +1,5 @@
 import catalog from "./catalog.mjs";
+import {capacity,feats} from "./progression.mjs";
 export const ID="pokemon-das-bridge";
 export function identify(item) {
   const s=item?.system, actor=item?.actor;
@@ -24,8 +25,14 @@ export function primary(item,rule) {
   const real=acts.filter(a=>!rule.acts[a.id]?.power && a.type);
   if (real.length===1 && real[0].canUse) return real[0];
 }
+export function slotsFor(actor) {
+  const extra=Array.from(actor?.items??[]).filter(i=>i.system?.identifier==="extra-move" &&
+    [feats.extra,"aUCaH4j9atwTTDsR"].some(id=>i._stats?.compendiumSource==="Compendium.pokemon5e.pokemon_features.Item."+id)).length;
+  return capacity(extra);
+}
 export function plan(items) {
+  const slots=slotsFor(items[0]?.actor);
   const regular=items.filter(i=>i.system.identifier!=="struggle");
   return items.filter(i=>!i.system.equipped && !i.flags?.[ID]?.manual &&
-    (i.system.identifier==="struggle" || regular.length<=4));
+    (i.system.identifier==="struggle" || regular.length<=slots));
 }

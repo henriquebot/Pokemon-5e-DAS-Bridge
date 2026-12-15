@@ -1,5 +1,6 @@
 {
   "id": "pokemon-das-bridge",
+  "styles": ["scripts/generator.css"],
   "title": "Pokémon DAS Bridge",
   "version": "0.1.1",
   "compatibility": {
