@@ -56,6 +56,8 @@ A cobertura do catálogo mede regras verificadas em lote. Os testes em mesa incl
 
 ## Suporte e desenvolvimento
 
+O [arquivo técnico do projeto](docs/README.md) reúne as auditorias, especificações, planilhas, decisões de implementação e evidências de testes. Para retomar o trabalho, consulte o [guia de continuidade](docs/HANDOFF.md) e o [backlog atual](docs/Backlog-Pokemon-DAS-Bridge-v2.md).
+
 [Relatar um problema](https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/issues/new/choose) · [Histórico de versões](CHANGELOG.md) · [Testes e empacotamento](CONTRIBUTING.md)
 
 Projeto independente da comunidade. Pokémon, Foundry VTT, D&D e os módulos integrados pertencem aos respectivos titulares. A distribuição inclui o código do Bridge e seu índice de compatibilidade. Os compêndios e recursos audiovisuais são instalados separadamente.
