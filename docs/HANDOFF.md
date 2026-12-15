@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**Atualização de planejamento · 15/12/2026.** Combate P0 parcial. A [Fase 1.5](Gerador-Pokemon-Fase-1.5.md) está especificada, ainda sem implementação. Consulte o [plano de execução e testes](Validacao-Gerador-Fase-1.5.md) e comece por P0, G1 e G2. Reutilize o mesmo cálculo nos passos G3 e G4. Nenhuma mudança de versão ou do laboratório nesta revisão.
+
 Somente localhost:30014, g14-pokemon-5e. Foundry 14.371, D&D 6.1.2, pokemon5e 0.13.0, Core 0.304.0, HUD 0.45.0, Animations 0.19.0, Rulepack 0.8.18. Versão de laboratório 0.1.0, distribuição pública 0.1.1 com a mesma mecânica. Instalado em Foundry-G14/Data/modules/pokemon-das-bridge. ZIP para extração nessa pasta, com module.json na raiz.
 
 Selecione o token, clique na pata da HUD e escolha Ativar e sincronizar. Com mais de quatro golpes comuns, ajuste na ficha. Struggle, quando aprendido, é extra e pode ser usado a qualquer momento conforme o pack. Para reverter use Desligar e restaurar antes de desativar o módulo. Nenhum ator original recebeu adesão.

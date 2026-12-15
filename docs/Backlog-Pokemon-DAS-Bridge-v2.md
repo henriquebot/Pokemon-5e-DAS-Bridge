@@ -13,6 +13,14 @@ Cinco testes Node em tests/bridge.test.mjs. O lote real usou documentos temporá
 
 Complementa os testes de aceitação da v1. As primeiras 11 abas do catálogo v2 orientam a implementação. Estimativa de trabalho humano assistido por Codex, em dias-pessoa. Inclui revisão de código gerado. Não pressupõe taxa fixa de conversão de IA.
 
+## Fase 1.5 · Fichas e progressão
+
+**15/12/2026 · Especificada, implementação pendente.** [Regras e interface](Gerador-Pokemon-Fase-1.5.md) · [Evidências, fila de trabalho e 20 testes de aceitação](Validacao-Gerador-Fase-1.5.md).
+
+Priorizar a conclusão dos pontos de combate 01–04 e avançar com G1–G2 (gerador), G3 (subida de nível), G4 (evolução) e G5 (regressão). A evolução individual passa a G4. O item 10 continua responsável pela integração com a equipe, as trocas e a captura. A fase de fichas precede o audiovisual integral. Os orçamentos históricos abaixo não foram recalculados para o novo escopo.
+
+A política para novos ganhos de PV é sempre a média fixa. Preservar valores anteriores. Atualizar esta seção com evidências após cada entrega. A leitura estática do catálogo não conclui testes no G14.
+
 ## Cenários de decisão
 
 |Entrega cumulativa|Programação|Curadoria|Testes funcionais|Validação humana|Total|Confiança|
