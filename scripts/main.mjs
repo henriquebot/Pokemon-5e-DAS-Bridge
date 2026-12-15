@@ -1,0 +1,13 @@
+import {ID,identify} from "./rules.mjs";
+import {sync,restore,listen,equipmentButton} from "./equipment.mjs";
+import {registerUse,hud} from "./use.mjs";
+registerUse();
+Hooks.once("ready",()=>{
+  listen();
+  game.modules.get(ID).api={identify,sync,restore,async enable(actor,on=true){
+    await actor.setFlag(ID,"auto",on);
+    if(on) return sync(actor,true);
+  }};
+  hud();
+  equipmentButton(game.modules.get("darsh-dnd-ui")?.api?.ext?.bar);
+});

@@ -1,0 +1,23 @@
+name: Relatar um problema
+description: Descreva um comportamento inesperado na mesa.
+body:
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versões do ambiente
+      description: Inclua Foundry, D&D, Pokémon 5e, DAS Core, HUD e Bridge.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Informe golpe, ficha ou HUD, distância, alvo, papel do usuário e PP antes e depois. Remova dados privados.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Resultado esperado e observado
+    validations:
+      required: true
