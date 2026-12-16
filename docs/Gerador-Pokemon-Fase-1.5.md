@@ -22,7 +22,18 @@ O gerador integra o módulo `pokemon-das-bridge`. A proposta mantém o combate n
 
 Cada golpe mostra tipo, atributo de poder, PP, alcance, função, patamar e situação no DAS. Ao clicar em **Trocar**, ordenar alternativas legais pela contribuição ao conjunto. Indicar o motivo das indisponíveis. Destacar **Bloqueado**, **Requer intervenção** e **Sem teste em mesa** com texto e ícone. A interface não deve inferir que todo golpe catalogado é automático.
 
-Não oferecer bioma, região, geração ou arte shiny como filtros garantidos. Habilitá-los quando houver fonte confiável para a forma selecionada. A alternativa para uma imagem ausente é o retrato disponível no ator. Nenhuma consulta externa é necessária para calcular a ficha.
+Não oferecer bioma, região, geração ou arte shiny como filtros garantidos. Habilitá-los quando houver fonte confiável para a forma selecionada. Nenhuma consulta externa é necessária para calcular a ficha.
+
+### Pixel art e spritesheets
+
+**Requisito de 16/12/2026 · implementação pendente.** No gerador, mostrar o retrato em pixel art e uma prévia do token de mapa na mesma janela. Um clique em **Criar Pokémon** configura o novo ator e o token padrão, sem exigir que o mestre abra as opções do token. Reutilizar a configuração visual para treinadores quando houver uma folha disponível. Manter **Retrato como token** como escolha manual.
+
+- **Ficha e mapa.** Separar o retrato do ator, o quadro parado usado pela textura do token e a folha de animação. Nunca exibir a folha inteira no mapa, na ficha ou na HUD. Usar a identidade da espécie e da forma, independentemente do apelido e da tradução.
+- **Movimento.** Para Pokémon, usar uma folha de oito direções com diagonais próprias. Ler os quadros por direção e a animação de repouso dos metadados de cada folha. Para treinadores, aceitar também quatro direções. Preservar a área ocupada na grade, a escala visual ajustada pelo mestre e as regras de orientação e visão do DAS.
+- **Integração proposta.** Avaliar Dylan’s Animated Tokens como no LitM. Verificar a presença do módulo e dos arquivos autorizados no laboratório. Se faltar a animação correta, usar o quadro estático correspondente ou, na ausência dele, a imagem original do ator. Informar a limitação na prévia. A criação e o combate continuam disponíveis. Não alterar os atores existentes, os compêndios ou os padrões globais.
+- **Validação.** Usar cópias no G14. Testar uma folha de oito direções, uma de treinador, uma forma alternativa e uma ausência de folha. Conferir repouso, deslocamento manual e automático pelo DAS, diagonais, parada e recarga como mestre e jogador. Verificar seleção, visão, alcance e ancoragem dos efeitos. Conferir se a arte manual é preservada.
+
+**Referências de implementação.** [Importador do LitM](https://github.com/henriquebot/pokemon-litm-tools/blob/632071431598d055dc6e959ae61f3b02a1fe9fdf/scripts/importer-app.js#L508-L527) · [Configuração do token padrão](https://github.com/henriquebot/pokemon-litm-tools/blob/632071431598d055dc6e959ae61f3b02a1fe9fdf/scripts/importer-app.js#L985-L1020) · [Ordem das oito direções no Dylan](https://github.com/righthandofvecna/dylans-animated-tokens/blob/2b4928450fb5788ce074315e4d0d9caff27b23f7/js/spritesheets.mjs#L106-L121).
 
 ## 2. Regras, preferências e escolhas do mestre
 

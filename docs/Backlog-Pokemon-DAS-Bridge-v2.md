@@ -9,6 +9,12 @@
 3. **Validar o disparo pelo DAS (08, após 02 e 04).** Levantar o que DAS Animations, BLFX e Automated Animations já reproduzem. Escolher um responsável por canal e fase. Comparar o áudio específico com PSFX e os visuais com BLFX/JB2A. Confirmar em cena acerto, erro, cura, área e cancelamento. Não tocar impacto ao errar, duplicar áudio ou gravar alterações no Auto-Rec. A ausência de mídia nunca impede a ação.
 4. **Consolidar o catálogo (09, após 07 e 08).** Reaproveitar a aba Mídia v2. Por golpe e atividade, registrar origem, fase, visual, som, alternativa, condições de uso e evidência. Separar correspondência de nome, arquivo verificado, prévia e combate validado. Automatizar por família e revisar exceções. Manter só referências e metadados no Git, sem mídia de terceiros ou carregamento remoto durante o combate.
 
+### Visual dos atores
+
+**Requisito do gerador, em paralelo à avaliação dos golpes.** Seguir o [modelo de pixel art e spritesheets](Gerador-Pokemon-Fase-1.5.md#pixel-art-e-spritesheets) do Pokémon LitM Tools. Ao criar o ator, configurar retrato e token de mapa automaticamente. Para Pokémon, exigir oito direções reais, incluindo as diagonais. Para treinadores, respeitar as direções da folha disponível. O andamento desta entrega é independente da escolha de efeitos de ataque.
+
+**Aceite pendente no G14.** Conferir em cópias a criação, o arraste para a cena, os oito sentidos de movimento, a aproximação pela HUD do DAS e a recarga. Registrar a cobertura por espécie e forma. Um token estático permite jogar, mas continua pendente na contagem de oito direções.
+
 **Base de comparação.** No [índice do Bridge](../scripts/catalog.mjs) em `c3615ac`, 795 de 800 identificadores coincidem exatamente com nomes de [arquivos JSON de batalha do PokéRogue](https://github.com/pagefaultgames/pokerogue-assets/tree/2417b23e196eef1473ae862df4e2c5c33fc0c2dc/battle-anims). Revisar `draco-power`, `halo-song`, `snowscape`, `tera-blast` e `vice-grip`. Essa contagem não mede cobertura audiovisual. Verificar [a procedência de cada som](https://github.com/pagefaultgames/pokerogue-assets/blob/2417b23e196eef1473ae862df4e2c5c33fc0c2dc/audio/REUSE.toml) e as condições aplicáveis ao uso em mesa e à distribuição antes de adotar uma fonte.
 
 **Primeira amostra.** Tackle (contato), Ember (projétil), Thunderbolt (dois sons), Growl (voz da espécie), Synthesis (cura), Worry Seed (salvaguarda e cancelamento) e Flamethrower (área). Testar um representante por comportamento adicional. A decisão entre provedores depende dos resultados.
