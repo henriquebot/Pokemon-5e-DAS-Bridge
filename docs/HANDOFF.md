@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**16/12/2026 · Distribuição 0.2.0.** A versão experimental reúne G1, G2 e combate básico 01–04. A instalação usa o mesmo manifesto público. Veja o [histórico](../CHANGELOG.md). As referências a versões anteriores abaixo registram o estado de cada rodada.
+
 **16/12/2026 · Combate básico 01–04 concluído no G14.** Consulte a [matriz de mestre e jogador](Backlog-Pokemon-DAS-Bridge-v2.md#combate-basico-01-04). A HUD encaminha o golpe à atividade nativa. A Bridge confere a posse, a reserva, os PP e o alvo antes do consumo. As correções de modalidade e distância ficam na cópia de uso. Os testes com jogador complementam a rodada anterior de mestre. O laboratório foi restaurado sem depuração. Sem release.
 
 Ao retomar combate, separar as reações, os destinos especiais e os alcances condicionais do fluxo individual. O DAS pode manter a marca após veto. Limpe a seleção antes de testar uma nova mira. Em troca de rodada, aguarde a HUD mostrar a ação disponível. A conversão métrica foi testada em Node. As anotações de planejamento abaixo são históricas.

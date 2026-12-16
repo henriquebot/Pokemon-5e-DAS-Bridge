@@ -1,6 +1,6 @@
 # Pokémon DAS Bridge
 
-> **Em desenvolvimento na main** — o mestre pode abrir **Atores → Criar Pokémon** para buscar uma forma, ajustar o nível e conferir a ficha antes de criar. Veja os [testes e limites](docs/Resultados-G1-G2.md). O manifesto público abaixo ainda instala a versão 0.1.1, sem o gerador.
+> **Novo na versão 0.2.0** — o mestre pode abrir **Atores → Criar Pokémon** para buscar uma forma, ajustar o nível e conferir a ficha antes de criar. Veja os [testes e limites](docs/Resultados-G1-G2.md).
 
 ![Foundry VTT 14](https://img.shields.io/badge/Foundry_VTT-14.371-663399) ![D&D 5e](https://img.shields.io/badge/dnd5e-6.1.2-922B21) [![Release](https://img.shields.io/github/v/release/henriquebot/Pokemon-5e-DAS-Bridge)](https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest)
 
@@ -38,10 +38,10 @@ Para desfazer o equipamento automático, use **Desligar e restaurar** em cada at
 
 ## Cobertura
 
-| Família | Comportamento na versão 0.1 |
+| Família | Comportamento na versão 0.2 |
 | --- | --- |
 | Identificação | 800 golpes e 916 atividades catalogados. Confere origem, subtipo, identificador e IDs das atividades. |
-| Alcance | 157 correções temporárias de ataques à distância. Os documentos de origem são preservados. |
+| Alcance | Correções temporárias em 161 ataques à distância e cinco corpo a corpo com alcance ampliado. Os documentos de origem são preservados. |
 | Mira | 33 atividades recebem mira individual. Outras 21 ficam bloqueadas para evitar consumo sem destino validado. |
 | Power | 46 de 49 casos têm uma operação principal inequívoca, incluindo 18 curas. Os outros três conservam o seletor. |
 

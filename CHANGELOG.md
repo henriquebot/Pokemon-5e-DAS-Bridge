@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.2.0 — 2026-12-16
+
+Versão experimental para Foundry VTT 14.371. Teste em uma cópia do mundo.
+
+- Como mestre, abra **Atores → Criar Pokémon**, escolha a forma e o nível e confira a prévia da ficha.
+- Na HUD do DAS, escolha um golpe individual compatível e clique no alvo sem pressionar T. Cancelar ou selecionar um alvo bloqueado preserva PP e ação. Um ataque válido consome uma vez mesmo se errar.
+- A HUD verifica permissões, reservas e atalhos desatualizados. Nove correções adicionais de modalidade e alcance abrangem cinco ataques corpo a corpo e quatro à distância.
+- Dez reações e 11 ações especiais permanecem bloqueadas. Após um veto, a marca de alvo pode continuar visível. Subida de nível e evolução de atores existentes ficam para uma versão futura.
+
+Para atualizar, use **Módulos adicionais → Atualizar**. Para instalar, cole a [URL do manifesto](https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest/download/module.json) no instalador de módulos.
+
 ## 0.1.1 — 2026-12-15
 
 Primeira distribuição pública experimental para Foundry VTT 14.371. Inclui manifesto de atualização, ZIP instalável, documentação em português e validação do pacote. A mecânica é a mesma da 0.1.0.
