@@ -1,8 +1,10 @@
 # Arquivo técnico do Pokémon DAS Bridge
 
+**[Roadmap atual · 16/12/2026](Backlog-Pokemon-DAS-Bridge-v2.md)** · Combate pela HUD do DAS e avaliação de áudio e visuais do PokéRogue.
+
 [Resultados de G1 e G2 e limites de combate](Resultados-G1-G2.md) · [Verificação local sem gravação](../tools/validate-g14.mjs)
 
-**Fase 1.5 em planejamento** · [Gerador, subida de nível e evolução](Gerador-Pokemon-Fase-1.5.md) · [Investigação, ordem de execução e testes](Validacao-Gerador-Fase-1.5.md)
+**Fase 1.5 · Gerador em desenvolvimento, progressão e evolução na fila** · [Gerador, subida de nível e evolução](Gerador-Pokemon-Fase-1.5.md) · [Investigação, ordem de execução e testes](Validacao-Gerador-Fase-1.5.md)
 
 O [guia de continuidade](HANDOFF.md) descreve o ambiente e os pontos de integração. O [backlog v2](Backlog-Pokemon-DAS-Bridge-v2.md) registra o que foi comprovado em mesa e as limitações. As classificações das planilhas são hipóteses até a validação de cada comportamento.
 

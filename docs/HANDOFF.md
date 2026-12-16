@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**16/12/2026 · Próxima rodada.** Seguir a [prioridade atual do backlog](Backlog-Pokemon-DAS-Bridge-v2.md). Concluir o combate básico pela HUD do DAS e, em paralelo, avaliar em lote o áudio e os visuais do PokéRogue. Manter G3 e G4 na fila. Os 795 nomes coincidentes ainda precisam de validação. Trabalhar apenas no G14 local com cópias para os testes em cena. Esta revisão altera somente o planejamento.
+
 **Implementação após a8170af.** G1 e G2 estão na main de desenvolvimento e instalados no G14. A versão pública permanece 0.1.1. Consulte [resultados e limites](Resultados-G1-G2.md) antes de continuar. Para abrir o gerador, use Atores → Criar Pokémon como mestre. A prévia lê o índice de biografias sob demanda e carrega as dependências da forma escolhida. Os componentes de execução são scripts/*.mjs e scripts/generator.css.
 
 Use `node --test`, `python tools/catalog.py` e `python tools/package.py`. O roteiro de leitura tools/validate-g14.mjs requer o módulo atualizado. Para G3/G4, reaproveitar progression.mjs, recommend.mjs e o histórico de flags descrito no relatório. Não chamar a criação sobre um ator existente. Próxima prioridade de combate é testar com jogador em sessão autorizada. Preservar o histórico abaixo.

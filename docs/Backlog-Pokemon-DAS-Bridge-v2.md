@@ -1,5 +1,18 @@
 # Backlog incremental v2 | Pokémon DAS Bridge
 
+## Prioridade atual · 16/12/2026
+
+**Combate pela HUD do DAS e avaliação audiovisual antes de G3 e G4.** G1 e G2 continuam disponíveis na versão de desenvolvimento. A subida de nível e a evolução ficam na fila. Esta ordem substitui a de 15/12. A integração audiovisual ainda não foi implementada.
+
+1. **Concluir o fluxo básico do DAS (01–04).** No G14 local, conferir em cópias a experiência de mestre e jogador. Para golpes de alvo individual, selecionar na HUD e clicar no alvo sem T. Cancelamento ou alvo inválido preservam PP e ação. Um uso válido cobra uma vez, inclusive quando erra. Registrar exceções de alcance, reações e alvos especiais separadamente.
+2. **Investigar o PokéRogue em paralelo (preparação do 08).** Cruzar em lote os 800 identificadores e 916 atividades com as definições de golpe. Avaliar sons e visuais separadamente antes de ampliar a seleção manual de BLFX e PSFX. Conferir tempos, repetições, volume, variações e casos que usam a voz da espécie. Comparar a geometria de origem, destino e área no mapa com a apresentação em batalha lateral. Usar o Showdown como referência visual adicional.
+3. **Validar o disparo pelo DAS (08, após 02 e 04).** Levantar o que DAS Animations, BLFX e Automated Animations já reproduzem. Escolher um responsável por canal e fase. Comparar o áudio específico com PSFX e os visuais com BLFX/JB2A. Confirmar em cena acerto, erro, cura, área e cancelamento. Não tocar impacto ao errar, duplicar áudio ou gravar alterações no Auto-Rec. A ausência de mídia nunca impede a ação.
+4. **Consolidar o catálogo (09, após 07 e 08).** Reaproveitar a aba Mídia v2. Por golpe e atividade, registrar origem, fase, visual, som, alternativa, condições de uso e evidência. Separar correspondência de nome, arquivo verificado, prévia e combate validado. Automatizar por família e revisar exceções. Manter só referências e metadados no Git, sem mídia de terceiros ou carregamento remoto durante o combate.
+
+**Base de comparação.** No [índice do Bridge](../scripts/catalog.mjs) em `c3615ac`, 795 de 800 identificadores coincidem exatamente com nomes de [arquivos JSON de batalha do PokéRogue](https://github.com/pagefaultgames/pokerogue-assets/tree/2417b23e196eef1473ae862df4e2c5c33fc0c2dc/battle-anims). Revisar `draco-power`, `halo-song`, `snowscape`, `tera-blast` e `vice-grip`. Essa contagem não mede cobertura audiovisual. Verificar [a procedência de cada som](https://github.com/pagefaultgames/pokerogue-assets/blob/2417b23e196eef1473ae862df4e2c5c33fc0c2dc/audio/REUSE.toml) e as condições aplicáveis ao uso em mesa e à distribuição antes de adotar uma fonte.
+
+**Primeira amostra.** Tackle (contato), Ember (projétil), Thunderbolt (dois sons), Growl (voz da espécie), Synthesis (cura), Worry Seed (salvaguarda e cancelamento) e Flamethrower (área). Testar um representante por comportamento adicional. A decisão entre provedores depende dos resultados.
+
 ## Incremento após a8170af • [evidências no G14](Resultados-G1-G2.md)
 
 | Etapa | Entregue | Pendente |
@@ -24,9 +37,9 @@ Complementa os testes de aceitação da v1. As primeiras 11 abas do catálogo v2
 
 ## Fase 1.5 · Fichas e progressão
 
-**15/12/2026 · Especificada, implementação pendente.** [Regras e interface](Gerador-Pokemon-Fase-1.5.md) · [Evidências, fila de trabalho e 20 testes de aceitação](Validacao-Gerador-Fase-1.5.md).
+**Plano histórico de 15/12/2026 · G1 e G2 já implementados na versão de desenvolvimento.** [Regras e interface](Gerador-Pokemon-Fase-1.5.md) · [Evidências, fila de trabalho e 20 testes de aceitação](Validacao-Gerador-Fase-1.5.md).
 
-Priorizar a conclusão dos pontos de combate 01–04 e avançar com G1–G2 (gerador), G3 (subida de nível), G4 (evolução) e G5 (regressão). A evolução individual passa a G4. O item 10 continua responsável pela integração com a equipe, as trocas e a captura. A fase de fichas precede o audiovisual integral. Os orçamentos históricos abaixo não foram recalculados para o novo escopo.
+A fase de fichas abrange G1–G2 (gerador), G3 (subida de nível), G4 (evolução) e G5 (regressão). O item 10 continua responsável pela integração com a equipe, as trocas e a captura. Os orçamentos históricos abaixo não foram recalculados para o novo escopo.
 
 A política para novos ganhos de PV é sempre a média fixa. Preservar valores anteriores. Atualizar esta seção com evidências após cada entrega. A leitura estática do catálogo não conclui testes no G14.
 
@@ -67,5 +80,5 @@ Processamento automatizado separado do esforço humano: extrair 800 golpes, 916 
 - **R1/R2/R3** — verificar as 157 entradas com validateEntry e fonte. Testar Leech Seed, Vine Whip e uma modalidade ausente. Usar 17 limites da planilha como controles, depois medir origem real, diagonal, elevação e parede. As 12 entradas sem número exigem leitura de regra.
 - **H1/U1/L1** — testar primeiro equipamento em cópia virgem, desequipamento, esquecimento pelo Move Manager, reaprendizagem com ID diferente e recarga de sessão. Confirmar ausência de duplicatas e preferência manual. Revisar as 49 Power e 18 curas. Comparar labels.target nas duas línguas para uma entrada sem count e outra com count. Não alterar 251 golpes por defeito de apresentação presumido.
 - **Condições** — comparar ID canônico, descrição do golpe, efeito da cópia e página. Cobrir Thunderbolt, Zing Zap, Lovely Kiss, Yawn, Petal Dance e Eerie Impulse. Testar uma imunidade, uma recuperação, um estado recorrente e uma troca por caminho distinto. Não gastar turnos repetindo variantes de cor ou nome.
-- **Mídia** — testar disparo mecânico com um representante por fase distinta. A prévia isolada não substitui o teste em cena. Controlar colisão BLFX/Automated Animations, nome traduzido, item renomeado, ataque múltiplo e remoção de loop. Priorizar 212 sem correspondência, 141 com som apenas e 15 de ciclo especial. Conferir as demais 432 propostas por lote.
+- **Mídia** — testar disparo mecânico com um representante por fase distinta. A prévia isolada não substitui o teste em cena. Controlar colisão BLFX/Automated Animations, nome traduzido, item renomeado, ataque múltiplo e remoção de loop. Reclassificar em lote as 212 entradas sem correspondência, 141 com som apenas, 15 de ciclo especial e 432 propostas visuais após comparar as novas fontes.
 - **Governança** — para cada nova incompatibilidade anexar trecho de código, predicado, população, exceções, amostra funcional e estado restaurado. Guardar classificações propostas separadas das aprovações. Não repetir uma bateria inteira por golpe se o contrato e o caminho de execução forem iguais.
