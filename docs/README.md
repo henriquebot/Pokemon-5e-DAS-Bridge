@@ -1,5 +1,7 @@
 # Arquivo técnico do Pokémon DAS Bridge
 
+[Condições no G14](Condicoes-G14.md) · [309 passivas por família](catalogos/Passivas-309.csv)
+
 **[Roadmap atual · 16/12/2026](Backlog-Pokemon-DAS-Bridge-v2.md)** · Combate pela HUD do DAS, avaliação audiovisual do PokéRogue e [tokens em pixel art com oito direções](Gerador-Pokemon-Fase-1.5.md#pixel-art-e-spritesheets).
 
 [Resultados de G1 e G2 e limites de combate](Resultados-G1-G2.md) · [Verificação local sem gravação](../tools/validate-g14.mjs)

@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**Branch de condições.** A funcionalidade integra o próprio Bridge. [Limites, testes e próximos passos](Condicoes-G14.md). Manter a simulação na primeira rodada do G14. Ainda sem teste no Foundry e sem publicação.
+
 **16/12/2026 · Distribuição 0.2.0.** A versão experimental reúne G1, G2 e combate básico 01–04. A instalação usa o mesmo manifesto público. Veja o [histórico](../CHANGELOG.md). As referências a versões anteriores abaixo registram o estado de cada rodada.
 
 **16/12/2026 · Combate básico 01–04 concluído no G14.** Consulte a [matriz de mestre e jogador](Backlog-Pokemon-DAS-Bridge-v2.md#combate-basico-01-04). A HUD encaminha o golpe à atividade nativa. A Bridge confere a posse, a reserva, os PP e o alvo antes do consumo. As correções de modalidade e distância ficam na cópia de uso. Os testes com jogador complementam a rodada anterior de mestre. O laboratório foi restaurado sem depuração. Sem release.

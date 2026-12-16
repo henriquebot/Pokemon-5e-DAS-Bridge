@@ -54,7 +54,9 @@ Para desfazer o equipamento automático, use **Desligar e restaurar** em cada at
 
 </details>
 
-A cobertura do catálogo mede regras verificadas em lote. Os testes em mesa incluíram Worry Seed, Sleep Powder, Vine Whip, Leech Seed, Tackle, Growl e Synthesis. Evolução completa, permissões de jogador e mapas em unidades métricas ainda precisam de validação. A versão atual não adiciona passivas, condições ou animações.
+A cobertura do catálogo mede regras verificadas em lote. Os testes em mesa incluíram Worry Seed, Sleep Powder, Vine Whip, Leech Seed, Tackle, Growl e Synthesis. Evolução completa, permissões de jogador e mapas em unidades métricas ainda precisam de validação. A release 0.2.0 não adiciona passivas, condições ou animações.
+
+**Em desenvolvimento no G14** — [Condições Pokémon](docs/Condicoes-G14.md) integra o próprio Bridge. A opção inicia em simulação e usa os resultados do DAS.
 
 ## Suporte e desenvolvimento
 
