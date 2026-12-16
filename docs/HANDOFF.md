@@ -1,5 +1,9 @@
 # G14 • Pokémon DAS Bridge
 
+**16/12/2026 · Combate básico 01–04 concluído no G14.** Consulte a [matriz de mestre e jogador](Backlog-Pokemon-DAS-Bridge-v2.md#combate-basico-01-04). A HUD encaminha o golpe à atividade nativa. A Bridge confere a posse, a reserva, os PP e o alvo antes do consumo. As correções de modalidade e distância ficam na cópia de uso. Os testes com jogador complementam a rodada anterior de mestre. O laboratório foi restaurado sem depuração. Sem release.
+
+Ao retomar combate, separar as reações, os destinos especiais e os alcances condicionais do fluxo individual. O DAS pode manter a marca após veto. Limpe a seleção antes de testar uma nova mira. Em troca de rodada, aguarde a HUD mostrar a ação disponível. A conversão métrica foi testada em Node. As anotações de planejamento abaixo são históricas.
+
 **16/12/2026 · Próxima rodada.** Seguir a [prioridade atual do backlog](Backlog-Pokemon-DAS-Bridge-v2.md). Concluir o combate básico pela HUD do DAS e, em paralelo, avaliar em lote o áudio e os visuais do PokéRogue. Na parte visual do gerador, incluir [pixel art e spritesheets](Gerador-Pokemon-Fase-1.5.md#pixel-art-e-spritesheets) com oito direções para Pokémon. Verificar se Dylan’s Animated Tokens está ativo no G14 e validar o movimento junto com o DAS. Manter G3 e G4 na fila. Os 795 nomes coincidentes ainda precisam de validação. Trabalhar apenas no G14 local com cópias para os testes em cena. Esta revisão altera somente o planejamento.
 
 **Implementação após a8170af.** G1 e G2 estão na main de desenvolvimento e instalados no G14. A versão pública permanece 0.1.1. Consulte [resultados e limites](Resultados-G1-G2.md) antes de continuar. Para abrir o gerador, use Atores → Criar Pokémon como mestre. A prévia lê o índice de biografias sob demanda e carrega as dependências da forma escolhida. Os componentes de execução são scripts/*.mjs e scripts/generator.css.

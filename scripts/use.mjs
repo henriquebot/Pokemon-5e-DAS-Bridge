@@ -1,9 +1,11 @@
-import {identify,rangeFix,primary,ID} from "./rules.mjs";
+import {identify,primary,ID} from "./rules.mjs";
+import {correction,refusal} from "./targeting.mjs";
 const core=()=>game.modules.get("dnd5e-combat")?.api;
 function deny(reason) { ui.notifications.warn("Pokémon DAS · "+reason); return false; }
 function prepare(a) {
   const item=a.item, rule=identify(item)?.acts[a.id];
   if(!rule) return;
+  if(item.isOwner===false||item.actor.isOwner===false)return deny("Sem permissão para usar este golpe.");
   if (!item.system.equipped && item.system.identifier!=="struggle") return deny("Golpe em reserva.");
   if(rule.intent && rule.intent!=="single") return deny("Destino especial ainda sem validação automática. Uso interrompido sem gastar PP.");
   // D&D 6.1.2 passes an embedded clone here. Never modify the owned Item.
@@ -13,32 +15,30 @@ function prepare(a) {
       !["",undefined,null,"creature"].includes(a.target.affects.type)) return deny("Destino personalizado. Confira o golpe.");
     a.target.affects.type="creature";
   }
-  const ft=rangeFix(item,a.id,rule);
-  if(ft) Object.assign(item.system.range,{units:"ft",value:ft});
+  const fix=correction(item,a.id,rule);
+  if(fix){
+    if(a.attack?.type)a.attack.type.value=fix.mode;
+    Object.assign(item.system.range,{units:"ft",[fix.mode==="ranged"?"value":"reach"]:fix.ft});
+  }
 }
 function validate(a,usage,message) {
   const item=a.item, rule=identify(item)?.acts[a.id];
   if(!rule) return;
   const current=item.actor.items.get(item.id);
-  if(item.id && (!current || !identify(current) || !current.isOwner ||
+  if(item.id && (!current || identify(current)?.acts[a.id]!==rule || !current.isOwner || current.actor!==item.actor ||
+    current.system.uses?.spent!==item.system.uses?.spent ||
     (!current.system.equipped && current.system.identifier!=="struggle"))) return deny("Golpe alterado ou em reserva.");
   if(rule.intent && rule.intent!=="single") return false;
   if(!rule.intent && (a.target.template?.type || a.activation?.type==="reaction" ||
-    (a.type!=="attack" && (a.range.units==="self" || a.target.affects.type!=="creature")))) return;
+    (a.type!=="attack" && (a.range.units==="self" || !["creature","ally","enemy","willing"].includes(a.target.affects.type))))) return;
   const tokens=item.actor.getActiveTokens();
   const origin=a.getUsageToken?.()?.object ?? (tokens.length===1 ? tokens[0] : null);
   const targets=message?.data?.system?.targets??[];
-  if(!origin || !targets.length || (rule.intent && targets.length!==1)) return deny("Selecione um alvo válido.");
-  const ft=rangeFix(item,a.id,rule) ?? rule.distance ?? (a.type==="attack" ?
-    (a.attack?.type?.value==="ranged" ? item.system.range.long||item.system.range.value : item.system.range.reach) : a.range.value);
-  for(const descriptor of targets){
-    const t=canvas.tokens.placeables.find(x=>x.document.uuid===descriptor.token);
-    if(!t?.actor || !t.visible || !game.user.targets.has(t) || t.actor.uuid!==descriptor.actor ||
-      (t===origin && (a.type==="attack" || ["worry-seed","forests-curse","mimic"].includes(item.system.identifier)))) return deny("Alvo inválido ou alterado.");
-    const gap=core().gap(origin,t);
-    if(!gap || (ft && canvas.scene.grid.units==="ft" && gap.cells*canvas.scene.grid.distance>Number(ft)) ||
-      (t!==origin && origin.checkCollision(t.center,{type:"sight",mode:"any"}))) return deny("Alvo fora do alcance ou bloqueado.");
-  }
+  if(!targets.length)return deny("Selecione um alvo válido.");
+  if(canvas.ready===false)return deny("Aguarde a cena carregar.");
+  if(origin?.actor&&origin.actor!==item.actor)return deny("Selecione o token de origem.");
+  const reason=refusal(a,rule,origin,targets,canvas.tokens.placeables,game.user.targets,canvas.scene.grid,core());
+  if(reason)return deny(reason);
 }
 export function registerUse(){
   Hooks.on("dnd5e.preUseActivity",prepare);
@@ -49,7 +49,10 @@ export function hud(){
   if(!bar?.registerUseHandler || !bar.use || !bar.resolve) return;
   bar.registerUseHandler(ID+".moves",async({actor,ref,item,event})=>{
     const rule=identify(item);
-    if(!rule || !actor.isOwner || actor!==item.actor || bar.resolve(ref)?.item!==item) return false;
+    if(!rule)return false;
+    if(!actor?.isOwner || !item.isOwner || actor!==item.actor || bar.resolve(ref)?.item!==item){
+      deny("Sem permissão ou atalho desatualizado.");return true;
+    }
     if(!item.system.equipped && item.system.identifier!=="struggle"){deny("Golpe em reserva.");return true;}
     if(ref.includes(".Activity.")) return false;
     const a=primary(item,rule);
@@ -60,7 +63,8 @@ export function hud(){
   bar.registerDecorator?.(ID+".status",({item,activity})=>{
     const rule=identify(item);
     if(!rule) return;
-    const ft=rangeFix(item,activity?.id,rule.acts[activity?.id]);
-    return {tooltip:[item.system.identifier==="struggle"?"Struggle · extra":item.system.equipped?"Ativo":"Reserva",...(ft?[ft+" ft"]:[])]};
+    const ft=correction(item,activity?.id,rule.acts[activity?.id])?.ft;
+    const reserve=!item.system.equipped&&item.system.identifier!=="struggle";
+    return {badges:reserve?[{text:"R",tooltip:"Reserva · equipe na ficha"}]:[],tooltip:[item.system.identifier==="struggle"?"Struggle · extra":item.system.equipped?"Ativo":"Reserva",...(ft?[ft+" ft"]:[])]};
   });
 }

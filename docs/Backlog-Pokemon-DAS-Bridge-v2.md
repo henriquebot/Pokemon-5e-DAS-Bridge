@@ -4,7 +4,7 @@
 
 **Combate pela HUD do DAS e avaliação audiovisual antes de G3 e G4.** G1 e G2 continuam disponíveis na versão de desenvolvimento. A subida de nível e a evolução ficam na fila. Esta ordem substitui a de 15/12. A integração audiovisual ainda não foi implementada.
 
-1. **Concluir o fluxo básico do DAS (01–04).** No G14 local, conferir em cópias a experiência de mestre e jogador. Para golpes de alvo individual, selecionar na HUD e clicar no alvo sem T. Cancelamento ou alvo inválido preservam PP e ação. Um uso válido cobra uma vez, inclusive quando erra. Registrar exceções de alcance, reações e alvos especiais separadamente.
+1. **[Fluxo básico do DAS (01–04) concluído no G14](#combate-basico-01-04).** Para golpes de alvo individual, selecionar na HUD e clicar no alvo sem T. Cancelamento ou alvo inválido preservam PP e ação. Um uso válido cobra uma vez, inclusive quando erra. Manter as exceções abaixo separadas.
 2. **Investigar o PokéRogue em paralelo (preparação do 08).** Cruzar em lote os 800 identificadores e 916 atividades com as definições de golpe. Avaliar sons e visuais separadamente antes de ampliar a seleção manual de BLFX e PSFX. Conferir tempos, repetições, volume, variações e casos que usam a voz da espécie. Comparar a geometria de origem, destino e área no mapa com a apresentação em batalha lateral. Usar o Showdown como referência visual adicional.
 3. **Validar o disparo pelo DAS (08, após 02 e 04).** Levantar o que DAS Animations, BLFX e Automated Animations já reproduzem. Escolher um responsável por canal e fase. Comparar o áudio específico com PSFX e os visuais com BLFX/JB2A. Confirmar em cena acerto, erro, cura, área e cancelamento. Não tocar impacto ao errar, duplicar áudio ou gravar alterações no Auto-Rec. A ausência de mídia nunca impede a ação.
 4. **Consolidar o catálogo (09, após 07 e 08).** Reaproveitar a aba Mídia v2. Por golpe e atividade, registrar origem, fase, visual, som, alternativa, condições de uso e evidência. Separar correspondência de nome, arquivo verificado, prévia e combate validado. Automatizar por família e revisar exceções. Manter só referências e metadados no Git, sem mídia de terceiros ou carregamento remoto durante o combate.
@@ -18,6 +18,28 @@
 **Base de comparação.** No [índice do Bridge](../scripts/catalog.mjs) em `c3615ac`, 795 de 800 identificadores coincidem exatamente com nomes de [arquivos JSON de batalha do PokéRogue](https://github.com/pagefaultgames/pokerogue-assets/tree/2417b23e196eef1473ae862df4e2c5c33fc0c2dc/battle-anims). Revisar `draco-power`, `halo-song`, `snowscape`, `tera-blast` e `vice-grip`. Essa contagem não mede cobertura audiovisual. Verificar [a procedência de cada som](https://github.com/pagefaultgames/pokerogue-assets/blob/2417b23e196eef1473ae862df4e2c5c33fc0c2dc/audio/REUSE.toml) e as condições aplicáveis ao uso em mesa e à distribuição antes de adotar uma fonte.
 
 **Primeira amostra.** Tackle (contato), Ember (projétil), Thunderbolt (dois sons), Growl (voz da espécie), Synthesis (cura), Worry Seed (salvaguarda e cancelamento) e Flamethrower (área). Testar um representante por comportamento adicional. A decisão entre provedores depende dos resultados.
+
+<a id="combate-basico-01-04"></a>
+## Combate básico 01–04 · 16/12/2026
+
+O mestre conduziu cinco rodadas no G14 local com duas cópias, atacante vinculado e defensor sintético. Um segundo cliente entrou com papel de jogador e posse apenas do atacante. Cliques simulados na HUD e no mapa, com indicação programática do token sob o cursor, sem T. A evidência anterior de mestre cobre ficha via Activity.use, aproximação, área e restauração.
+
+|Item|Resultado observado|
+|---|---|
+|01 · Identificação e acesso|O jogador não conseguiu sincronizar o defensor nem usar seu golpe. Os testes automatizados rejeitam origem externa e ID trocado. Sem origem comprovável a Bridge se abstém.|
+|02 · HUD|Worry Seed em reserva preservou 5 PP e a ação. Ao reequipar, um único atalho. Synthesis dispensou a escolha de Power, gastou 3→2 PP e curou 50→79 PV com rolagem 29. As três escolhas com operações reais continuam nativas.|
+|03 · Mira|Esc em Worry Seed manteve 5 PP, zero alvos e ação livre. Elevação de 55 ft impediu o gasto. Na diagonal a três casas, 5→4 PP e uma salvaguarda 19. Uma parede real impediu Leech Seed mesmo após confirmação, com 4 PP e ação livre.|
+|04 · Consumo|Vine Whip a 15 ft sem deslocamento errou com 17 contra CA 80. Gastou 15→14 PP e uma ação, sem dano. Leech Seed errou contra CA 80 por 5→4 PP. Na rodada seguinte, removida a parede e limpa a marca do veto, acertou com 22 contra CA 1, gastou 4→3 PP e uma ação. O dano 11 com vulnerabilidade reduziu 132→110 PV uma vez.|
+
+**Cobertura.** Conferência estrutural em 166 documentos do pack, com 157 R1 e quatro ataques sem modalidade projetados à distância, mais cinco corpo a corpo com alcance ampliado. Os quatro são Bitter Malice, Confuse Ray, Gastro Acid e Pyro Ball. Os cinco são Vine Whip, Shadow Sneak, Fire Lash, Lunge e Volt Tackle. Apenas amostras por família foram disparadas em cena. Em Node, 18 testes passaram, incluindo conversão métrica, unidade desconhecida, edição de alcance, PP desatualizados, alvos duplicados e atalho obsoleto. Catálogo validado com 800 golpes e 916 atividades. ZIP local verificado.
+
+**Exceções em aberto**
+
+- P1 mantém 33 destinos individuais. Dez reações dependem do evento de origem e 11 destinos especiais dependem de seleção própria. Continuam bloqueados antes do gasto. A lista de destinos está na evidência de 15/12.
+- R2 ainda exige modalidade dupla em Force Palm e regras de deslocamento ou preparação para Bounce, Dig, Dive, Dragon Ascent, Fly, Shadow Force, Skull Bash, Sky Attack e Spectral Thief. Doze R3 seguem sem distância confiável.
+- Após veto, o DAS pode manter o alvo marcado. Logo após mudar a rodada, a HUD chegou a indicar ação indisponível. O aviso foi cancelado e a cura funcionou após atualizar a ação. Falta testar cena métrica e jogador com atacante sintético. A evolução e o Move Manager completo permanecem fora deste recorte.
+
+Removidos usuário temporário, combate, parede, duas cópias, dois tokens e 16 mensagens de teste. Conferidos os totais iniciais de cinco atores, cinco tokens, 124 mensagens e um usuário. Pausa restaurada antes de reabrir sem depuração. Entrada local respondeu com redirecionamento para /join.
 
 ## Incremento após a8170af • [evidências no G14](Resultados-G1-G2.md)
 
