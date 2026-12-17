@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.3.0 — 2026-12-17
+
+Mídia opcional para 338 dos 800 golpes, conforme os pacotes locais disponíveis. Prévia de 12 golpes para o mestre. Em Configurações → Pokémon DAS Bridge, ative “Golpes • completar mídia ausente” após conferir a prévia. A opção começa desligada. Sem mídia de terceiros no ZIP. 32 testes automatizados passaram. Validação em cena pendente.
+
 ## 0.2.1 — 2026-12-17
 
 Atualize pelo Foundry com o manifesto atual. Nenhuma dependência nova.
