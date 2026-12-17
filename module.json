@@ -2,7 +2,7 @@
   "id": "pokemon-das-bridge",
   "styles": ["scripts/generator.css"],
   "title": "Pokémon DAS Bridge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -41,8 +41,8 @@
   ],
   "url": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge",
   "manifest": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest/download/module.json",
-  "download": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/download/v0.2.0/pokemon-das-bridge.zip",
+  "download": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/download/v0.2.1/pokemon-das-bridge.zip",
   "readme": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/blob/main/README.md",
   "bugs": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/issues",
-  "changelog": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/tag/v0.2.0"
+  "changelog": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/tag/v0.2.1"
 }

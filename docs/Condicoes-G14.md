@@ -2,9 +2,9 @@
 
 Funcionalidade experimental do próprio Pokémon DAS Bridge, na etapa 06. Mantém a instalação e a API pública existentes. A release 0.2.0 permanece inalterada. Ainda não houve teste no Foundry desta implementação.
 
-## Instalação experimental
+## Atualização
 
-No laboratório, instale o mesmo módulo pelo [manifesto G14](https://raw.githubusercontent.com/henriquebot/Pokemon-5e-DAS-Bridge/g14-test/module.json). A versão de teste é 0.2.1-g14.1. O canal g14-test é separado de Latest. Para voltar ao canal público use o manifesto de instalação do README. Se necessário reinstale apenas o módulo, sem excluir o mundo. A nova versão do Core manteve o evento de resolução e os campos de decisão usados aqui. Comparação de código e testes simulados em 17/12/2026. Falta validar no G14 real.
+Em Módulos adicionais, use **Atualizar** no Pokémon DAS Bridge. A 0.2.1 utiliza o mesmo manifesto público e preserva o ID do módulo. A opção de condições é restrita ao G14. O Core 0.306.0 manteve os campos usados no resultado. Comparação de código e testes simulados em 17/12/2026.
 
 ## Integração
 

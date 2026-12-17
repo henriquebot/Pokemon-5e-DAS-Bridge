@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.2.1 — 2026-12-17
+
+Atualize pelo Foundry com o manifesto atual. Nenhuma dependência nova.
+
+- Somente no G14, simulação de sete condições para 80 golpes com aviso ao mestre ativo. Para gravar efeitos, é preciso ativar a opção do Bridge no mundo.
+- Integração experimental com DAS Core 0.305.1 e 0.306.0. Testes automatizados locais, ainda sem validação no Foundry.
+- [Limites e roteiro de testes](docs/Condicoes-G14.md). Dano recorrente e outras consequências continuam manuais.
+
 ## 0.2.0 — 2026-12-16
 
 Versão experimental para Foundry VTT 14.371. Teste em uma cópia do mundo.

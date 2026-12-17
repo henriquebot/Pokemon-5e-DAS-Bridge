@@ -20,12 +20,12 @@ https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest/download/mo
 
 4. Abra o mundo e ative **Pokémon DAS Bridge** em **Gerenciar módulos**. Para atualizar, use o botão de atualização do Foundry.
 
-| Componente obrigatório | Versão testada | ID |
+| Componente obrigatório | Versão de referência | ID |
 | --- | --- | --- |
 | Foundry VTT | 14.371 | — |
 | D&D 5e | 6.1.2 | `dnd5e` |
 | Pokémon 5e | 0.13.0 | `pokemon5e` |
-| DAS Core | 0.304.0 | `dnd5e-combat` |
+| DAS Core | 0.305.1 / 0.306.0 | `dnd5e-combat` |
 | DAS HUD | 0.45.0 | `darsh-dnd-ui` |
 
 ## Primeiro uso
@@ -56,7 +56,7 @@ Para desfazer o equipamento automático, use **Desligar e restaurar** em cada at
 
 A cobertura do catálogo mede regras verificadas em lote. Os testes em mesa incluíram Worry Seed, Sleep Powder, Vine Whip, Leech Seed, Tackle, Growl e Synthesis. Evolução completa, permissões de jogador e mapas em unidades métricas ainda precisam de validação. A release 0.2.0 não adiciona passivas, condições ou animações.
 
-**Em desenvolvimento no G14** — [Condições Pokémon](docs/Condicoes-G14.md) integra o próprio Bridge. A opção inicia em simulação e usa os resultados do DAS.
+**0.2.1 • Laboratório G14** — [Condições Pokémon](docs/Condicoes-G14.md) integra o próprio Bridge. A opção inicia em simulação e usa os resultados do DAS.
 
 ## Suporte e desenvolvimento
 
