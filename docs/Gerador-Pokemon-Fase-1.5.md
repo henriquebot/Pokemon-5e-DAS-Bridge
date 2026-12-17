@@ -26,6 +26,8 @@ Não oferecer bioma, região, geração ou arte shiny como filtros garantidos. H
 
 ### Pixel art e spritesheets
 
+**Decisão de 17/12/2026** · [Auditoria de reaproveitamento no G14](Reuso-Pokemon-Assets-G14.md). Priorizar Pokémon Assets para selecionar a folha e Dylan’s Animated Tokens para animá-la. Verificar a criação do ator e o arraste antes de adaptar o gerador. Manter prévia, escolha manual e alternativa estática.
+
 **Requisito de 16/12/2026 · implementação pendente.** No gerador, mostrar o retrato em pixel art e uma prévia do token de mapa na mesma janela. Um clique em **Criar Pokémon** configura o novo ator e o token padrão, sem exigir que o mestre abra as opções do token. Reutilizar a configuração visual para treinadores quando houver uma folha disponível. Manter **Retrato como token** como escolha manual.
 
 - **Ficha e mapa.** Separar o retrato do ator, o quadro parado usado pela textura do token e a folha de animação. Nunca exibir a folha inteira no mapa, na ficha ou na HUD. Usar a identidade da espécie e da forma, independentemente do apelido e da tradução.

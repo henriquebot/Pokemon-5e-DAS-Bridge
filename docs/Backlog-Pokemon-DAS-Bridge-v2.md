@@ -1,8 +1,12 @@
 # Backlog incremental v2 | Pokémon DAS Bridge
 
-**17/12/2026 • [08 e 09 parciais](Midia-G14.md)**. Receitas e prévia no Bridge em desenvolvimento. A prioridade de 16/12 abaixo é histórica.
+## Prioridade atual · 17/12/2026
 
-## Prioridade atual · 16/12/2026
+[Auditoria de reaproveitamento no G14](Reuso-Pokemon-Assets-G14.md) · Testar primeiro os três módulos opcionais em cópias. Priorizar G1–G2 (forma com apelido, oito direções e retrato manual), depois 01–04 e 08–09 (movimento e impacto único), por fim 10 (equipe, campo e captura). Não desenvolver animação de caminhada, diálogos, pesca ou colisões no Bridge. Manter 05–07 e 11. O item 12 inclui regressão com e sem os opcionais. Nenhuma compatibilidade em cena presumida.
+
+**17/12/2026 • [08 e 09 parciais](Midia-G14.md)**. Receitas e prévia publicadas na 0.3.0. A prioridade de 16/12 abaixo é histórica.
+
+## Prioridade histórica · 16/12/2026
 
 **Combate pela HUD do DAS e avaliação audiovisual antes de G3 e G4.** G1 e G2 continuam disponíveis na versão de desenvolvimento. A subida de nível e a evolução ficam na fila. Esta ordem substitui a de 15/12. A integração audiovisual ainda não foi implementada.
 
@@ -97,9 +101,9 @@ Processamento automatizado separado do esforço humano: extrair 800 golpes, 916 
 |05|P1|04|6–11|R2/R3 e T3–T5. Verificar alcance estendido, arremesso, reação, ponto e grupo. Nenhuma segunda mira para etapa filha|
 |06|P1|04|8–14|Condições e passivas de referência. Validar 302 aliases e isolar 22 divergências. Turnos e cura encerram efeitos conforme regra|
 |07|P1|05,06|12–21|Compilar famílias principais e testar multiacerto, drenagem, recuo, preparação, campo e economia. Provar STAB, mitigação e crítico únicos|
-|08|P1|02,04|7–13|Resolver mídia por fase e testar os 13 modelos, sem escrita padrão em Auto-Rec ou dupla reprodução|
+|08|P1|02,04|7–13|Priorizar DAS, conferir impacto do Assets e resolver mídia ausente por fase e testar os 13 modelos, sem escrita padrão em Auto-Rec ou dupla reprodução|
 |09|P1|07,08|17–34|Curar propostas e preencher lacunas dos 800. Cada linha possui vídeo, som, alternativa e validação ou bloqueio explícito. Só declarar integral sem bloqueios|
-|10|P1|06,07|10–19|Equipe e evolução. Troca com iniciativa e orçamento preservados. Tools e captura opcionais não criam duplicatas|
+|10|P1|06,07|10–19|Reusar vínculo de treinador quando disponível. Conferir equipe ativa, permissões e evolução. Troca com iniciativa e orçamento preservados. Tools e captura opcionais não criam duplicatas|
 |11|P1|07,10|14–26|Fechar classificação das 309 passivas e 800 golpes. Evidência positiva e negativa por regra, decisão humana explícita para G|
 |12|P2|09,11|7–14|Regressão, tradução, jogadores, reversão e estabilidade em laboratório externo. Publicação somente após todos os P0|
 

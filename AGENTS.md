@@ -1,5 +1,7 @@
 # Pokémon DAS Bridge
 
+Antes de implementar uma demanda, conferir se os módulos existentes já a resolvem. Priorizar configuração e APIs disponíveis, registrar lacunas e evitar duplicação. Consultar a [matriz do G14](docs/Reuso-Pokemon-Assets-G14.md) para recursos do Pokémon Assets e dos módulos do Dylan.
+
 Mantenha código, notas, auditorias, fontes de dados do projeto, ferramentas e testes neste repositório. Antes de começar, leia docs/HANDOFF.md e as entradas relevantes do backlog v2. Registre decisões, testes, limites e pendências junto da mudança. Preserve versões históricas e vincule novos documentos em docs/README.md.
 
 Para testes reais use exclusivamente o laboratório local G14 indicado no guia. Trabalhe com cópias e preserve os originais. Não registre credenciais, dados de sessões, licenças, mundos, compêndios integrais nem mídia de terceiros no Git público.
