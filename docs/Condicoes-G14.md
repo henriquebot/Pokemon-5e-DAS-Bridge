@@ -2,6 +2,10 @@
 
 Funcionalidade experimental do próprio Pokémon DAS Bridge, na etapa 06. Mantém a instalação e a API pública existentes. A release 0.2.0 permanece inalterada. Ainda não houve teste no Foundry desta implementação.
 
+## Instalação experimental
+
+No laboratório, instale o mesmo módulo pelo [manifesto G14](https://raw.githubusercontent.com/henriquebot/Pokemon-5e-DAS-Bridge/g14-test/module.json). A versão de teste é 0.2.1-g14.1. O canal g14-test é separado de Latest. Para voltar ao canal público use o manifesto de instalação do README. Se necessário reinstale apenas o módulo, sem excluir o mundo. A nova versão do Core manteve o evento de resolução e os campos de decisão usados aqui. Comparação de código e testes simulados em 17/12/2026. Falta validar no G14 real.
+
 ## Integração
 
 O Bridge reutiliza os sete IDs do Pokémon 5e e observa o evento público [dnd5e-combat.resolution](https://github.com/Darshyne/dnd5e-combat/blob/v0.305.1/docs/reference/HOOKS.md) do DAS Core. O mestre ativo verifica o item com identify, o ID da atividade, a origem e os UUIDs do token e do ator antes da aplicação. O resultado de cada alvo é avaliado separadamente. Não há dependência nova. Evite duplicar as regras no Homebrew.
@@ -22,8 +26,8 @@ Uma não volátil por vez. Confusão e hesitação são voláteis. As proteçõe
 
 ## Roteiro de validação
 
-1. Usar cópias no laboratório g14-pokemon-5e com Foundry 14.371, dnd5e 6.1.2, Pokémon 5e 0.13.0 e Core 0.305.1. A configuração fica no Bridge. Fora do G14 fica oculta. Se faltarem IDs ou as versões das dependências divergirem, consulte o console do mestre.
-2. Começar com **Aplicar condições Pokémon nos alvos (G14)** desmarcada. Apenas a rotina de condições simula. Jogar um golpe real continua podendo consumir PP ou alterar o mundo pelo sistema ou outros módulos. Usar cópias. Conferir no console a decisão por alvo.
+1. Usar cópias no laboratório g14-pokemon-5e com Foundry 14.371, dnd5e 6.1.2, Pokémon 5e 0.13.0 e Core 0.305.1 ou 0.306.0. A configuração fica no Bridge. Fora do G14 fica oculta. Se faltarem IDs ou as versões das dependências divergirem, consulte o console do mestre.
+2. Começar com **Aplicar condições Pokémon nos alvos (G14)** desmarcada. Apenas a rotina de condições simula. Jogar um golpe real continua podendo consumir PP ou alterar o mundo pelo sistema ou outros módulos. Usar cópias. O mestre ativo recebe o aviso “Bridge • Condições em simulação” e a decisão por alvo na tela. A decisão também aparece no console.
 3. Conferir Sleep Powder com falha e sucesso, Insomnia e outra não volátil. Para Flamethrower com CD 15 testar totais 10 e 11. Para Thunderbolt testar acerto 18 e 19 naturais, com paralisia apenas em 19 ou 20. Verificar Lovely Kiss, Thunder Fang e um item convencional de mesmo nome. Se o pack criar efeitos divergentes, manter a simulação.
 4. Para testar gravação, marcar a opção do Bridge e recarregar os clientes. Verificar o token sintético, a ficha original e o cliente do jogador. O marcador é um Active Effect com flags.pokemon-das-bridge.condition. Acompanhar três turnos completos de sono, a proteção após cura até o fim do próximo turno e o término de voláteis. Conferir alvo sem imunidade e com imunidade.
 5. Remover marcadores e proteções das cópias antes de desmarcar a opção. Desativar a gravação não apaga efeitos persistidos.

@@ -42,7 +42,7 @@ test("80 golpes com IDs canônicos e 7 condições",()=>{
   }
 });
 
-function setup(apply=false,world="g14-pokemon-5e"){
+function setup(apply=false,world="g14-pokemon-5e",core="0.305.1"){
   const hooks={},docs=new Map(),gm={id:"gm",isGM:true};
   globalThis.Hooks={once:(k,f)=>hooks[k]=f,on:(k,f)=>hooks[k]=f};
   globalThis.fromUuidSync=k=>docs.get(k);
@@ -51,7 +51,7 @@ function setup(apply=false,world="g14-pokemon-5e"){
     assert.equal(id,ID);assert.equal(key,"applyConditions");assert.equal(opts.default,false);settings.configured=true;
   }};
   globalThis.game={user:gm,users:{activeGM:gm},system:{version:"6.1.2"},world:{id:world},
-    i18n:{localize:x=>x},settings,modules:new Map([["pokemon5e",{version:"0.13.0"}],["dnd5e-combat",{version:"0.305.1"}]])};
+    i18n:{localize:x=>x},settings,modules:new Map([["pokemon5e",{version:"0.13.0"}],["dnd5e-combat",{version:core}]])};
   registerConditions();hooks.init();hooks.ready();
   const src={uuid:"src",items:{contents:[]},flags:{},system:{attributes:{prof:2},details:{level:1}}};
   const list=[{type:"feat",system:{identifier:"water-type",type:{value:"pokemon"}}}];
@@ -96,4 +96,22 @@ test("ignora origem alheia e mestre secundário",async()=>{
   item._stats.compendiumSource="Compendium.outro";await run(1);
   item._stats.compendiumSource=saved;game.user={id:"outro",isGM:true};await run(2);
   assert.equal(a.effects.contents.length,0);
+});
+
+test("Core 0.306.0 mostra simulação sem gravar, inclusive para salvaguarda bem-sucedida",async()=>{
+  const messages=[];
+  globalThis.ui={notifications:{info:s=>messages.push(s)}};
+  try {
+    const {run,hooks,a}=setup(false,undefined,"0.306.0");
+    await run(10);
+    hooks["dnd5e-combat.resolution"]({activity:"act",source:"src",step:"done",id:11,
+      targets:[{actor:"a",token:"token",name:"<teste>",save:{success:true}}]});
+    assert.match(messages[0],/em simulação/);
+    assert.match(messages[1],/pk5easleep.*Aplicaria/);
+    assert.match(messages[2],/&lt;teste&gt;.*Sem disparo/);
+    assert.equal(a.effects.contents.length,0);
+  } finally {delete globalThis.ui}
+});
+test("versão de Core desconhecida não conecta o observador",()=>{
+  assert.ok(!setup(true,undefined,"0.300.0").hooks["dnd5e-combat.resolution"]);
 });

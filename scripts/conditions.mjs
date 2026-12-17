@@ -9,6 +9,7 @@ const pokemon=a=>a?.items?.some(i=>i.type==="feat"&&i.system.type?.value==="poke
 const resolve=id=>typeof id==="string"?fromUuidSync(id,{strict:false}):null;
 const info=e=>e.flags?.[ID]?.condition;
 const flags=condition=>({[ID]:{condition}});
+const safeName=value=>String(value??"alvo").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const log=(...args)=>console.info(ID,"• condições",...args);
 
 function match(act){
@@ -43,6 +44,9 @@ async function deliver(r,t,act,key,ids,apply){
       const snapshot=state(a,src);
       const why=reason(id,snapshot);
       log(key,a.name,id,why||(apply?"Aplicar":"Simulação"));
+      if(!apply){
+        globalThis.ui?.notifications?.info?.("Simulação • "+key+" → "+safeName(a.name)+" • "+id+" • "+(why||"Aplicaria"));
+      }
       if(why||!apply||!active())continue;
       const template=CONFIG.statusEffects.find(x=>x.id===id);
       if(!template)continue;
@@ -78,7 +82,10 @@ function attach(apply){
     for(const t of r.targets??[]){
       const ids=decide(key,r,t,level);
       if(ids.length)void deliver(r,t,act,key,ids,apply).catch(e=>console.error(ID,e));
-      else log(key,t.name,"Sem disparo");
+      else {
+        log(key,t.name,"Sem disparo");
+        if(!apply)globalThis.ui?.notifications?.info?.("Simulação • "+key+" → "+safeName(t.name??"alvo")+" • Sem disparo");
+      }
     }
   });
   if(!apply)return;
@@ -148,12 +155,14 @@ export function registerConditions(){
     if(game.world.id!==lab||!game.user.isGM)return;
     const missing=Object.keys(definitions).filter(id=>!CONFIG.DND5E.conditionTypes?.[id]||!CONFIG.statusEffects.some(x=>x.id===id));
     if(missing.length||game.modules.get("pokemon5e")?.version!=="0.13.0"||
-       game.modules.get("dnd5e-combat")?.version!=="0.305.1"||game.system.version!=="6.1.2"){
+       !["0.305.1","0.306.0"].includes(game.modules.get("dnd5e-combat")?.version)||game.system.version!=="6.1.2"){
       console.warn(ID,"Condições inativas. Verifique versões e IDs ausentes.",missing);
+      globalThis.ui?.notifications?.warn?.("Bridge • Condições inativas. Confira as versões e os IDs no console.");
       return;
     }
     const apply=game.settings.get(ID,setting);
     log(Object.keys(rules).length,apply?"Aplicação ativa":"Simulação");
     attach(apply);
+    if(active())globalThis.ui?.notifications?.info?.(apply?"Bridge • Condições ativas nos alvos":"Bridge • Condições em simulação");
   });
 }
