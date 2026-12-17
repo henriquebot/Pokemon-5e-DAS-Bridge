@@ -1,8 +1,10 @@
 {
   "id": "pokemon-das-bridge",
-  "styles": ["scripts/generator.css"],
+  "styles": [
+    "scripts/generator.css"
+  ],
   "title": "Pokémon DAS Bridge",
-  "version": "0.2.0",
+  "version": "0.2.1-g14.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -32,7 +34,7 @@
       }
     ]
   },
-  "description": "Crie Pokémon com prévia da ficha e use os golpes do Pokémon 5e na HUD do DAS. Selecione alvos no mapa e confira o alcance antes de gastar PP. Versão experimental em português.",
+  "description": "Teste G14 • Condições Pokémon em simulação por padrão. DAS Core 0.305.1 ou 0.306.0.",
   "authors": [
     {
       "name": "henriquebot",
@@ -40,9 +42,9 @@
     }
   ],
   "url": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge",
-  "manifest": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest/download/module.json",
-  "download": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/download/v0.2.0/pokemon-das-bridge.zip",
+  "manifest": "https://raw.githubusercontent.com/henriquebot/Pokemon-5e-DAS-Bridge/g14-test/module.json",
+  "download": "https://raw.githubusercontent.com/henriquebot/Pokemon-5e-DAS-Bridge/g14-test/pokemon-das-bridge-0.2.1-g14.1.zip",
   "readme": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/blob/main/README.md",
   "bugs": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/issues",
-  "changelog": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/tag/v0.2.0"
+  "changelog": "https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/blob/e1fa5f1356b7ff82cc69461ccdd497393d2b9fb3/docs/Condicoes-G14.md"
 }
