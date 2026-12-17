@@ -27,3 +27,5 @@ As revisões v2 complementam as originais. Em caso de divergência, prevalecem a
 - [Notas originais](historico/CHANGELOG.md) e [pacote 0.1.0](historico/pokemon-das-bridge-0.1.0.zip) para comparação histórica. Use o [manifesto atual](../README.md#instalação) para instalar.
 
 O ZIP distribuído pelo Foundry contém apenas o manifesto e os scripts de execução. As planilhas, ferramentas e anotações ficam no repositório.
+
+- [Mídia G14 • cobertura e prévia local](Midia-G14.md)

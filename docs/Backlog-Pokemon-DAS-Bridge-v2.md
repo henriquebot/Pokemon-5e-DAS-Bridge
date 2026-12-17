@@ -1,5 +1,7 @@
 # Backlog incremental v2 | Pokémon DAS Bridge
 
+**17/12/2026 • [08 e 09 parciais](Midia-G14.md)**. Receitas e prévia no Bridge em desenvolvimento. A prioridade de 16/12 abaixo é histórica.
+
 ## Prioridade atual · 16/12/2026
 
 **Combate pela HUD do DAS e avaliação audiovisual antes de G3 e G4.** G1 e G2 continuam disponíveis na versão de desenvolvimento. A subida de nível e a evolução ficam na fila. Esta ordem substitui a de 15/12. A integração audiovisual ainda não foi implementada.

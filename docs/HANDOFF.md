@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**17/12/2026 • [Mídia 08–09](Midia-G14.md)**. Branch experimental sobre 0.2.1. 338 atividades condicionais, prévia local de 12, zero testes em cena. Preservar a simulação de condições.
+
 **0.2.1 • Condições.** A funcionalidade integra o próprio Bridge. [Limites, testes e próximos passos](Condicoes-G14.md). Manter a simulação na primeira rodada do G14. Usar Atualizar pelo manifesto original. Ainda sem teste no Foundry.
 
 **16/12/2026 · Distribuição 0.2.0.** A versão experimental reúne G1, G2 e combate básico 01–04. A instalação usa o mesmo manifesto público. Veja o [histórico](../CHANGELOG.md). As referências a versões anteriores abaixo registram o estado de cada rodada.
