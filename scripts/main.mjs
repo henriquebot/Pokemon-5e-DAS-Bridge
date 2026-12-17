@@ -17,3 +17,6 @@ Hooks.once("ready",()=>{
   hud();
   equipmentButton(game.modules.get("darsh-dnd-ui")?.api?.ext?.bar);
 });
+import {registerSpriteSettings,applySpriteSettings} from "./sprite-settings.mjs";
+Hooks.once("init",()=>registerSpriteSettings());
+Hooks.once("ready",()=>applySpriteSettings());

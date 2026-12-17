@@ -1,0 +1,39 @@
+name: Publicar Bridge 0.3.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-031.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --test
+          python3 tools/catalog.py
+          python3 tools/package.py
+          test "$(jq -r .version dist/module.json)" = 0.3.1
+      - name: Publicar pacote verificado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.3.1 dist/module.json dist/pokemon-das-bridge.zip --target "$GITHUB_SHA" --latest --title 'Pokémon DAS Bridge 0.3.1' --notes 'Com Dylan’s Animated Tokens ativo, o Bridge desativa uma vez o espelhamento do Boss Loot Premium e do DAS Lumière, inclusive em mundos existentes. A opção afeta todos os tokens no respectivo escopo. Alterações posteriores são preservadas. O ajuste manual corrigiu a virada do Ivysaur no G14. 36 testes automatizados passaram. A configuração automática ainda precisa de validação em cena.'
+      - name: Conferir arquivos públicos do atualizador
+        run: |
+          for i in {1..8}; do
+            if curl -fsSL "$(jq -r .manifest dist/module.json)" -o /tmp/public.json &&
+               cmp dist/module.json /tmp/public.json &&
+               curl -fsSL "$(jq -r .download dist/module.json)" -o /tmp/public.zip &&
+               cmp dist/pokemon-das-bridge.zip /tmp/public.zip; then
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1

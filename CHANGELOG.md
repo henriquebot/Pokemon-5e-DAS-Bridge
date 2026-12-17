@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.3.1 — 2026-12-17
+
+Com Dylan’s Animated Tokens ativo, o Bridge desativa uma vez o espelhamento do Boss Loot Premium e do DAS Lumière, inclusive em mundos existentes. A opção afeta todos os tokens no respectivo escopo. Alterações posteriores são preservadas. O ajuste manual corrigiu a virada do Ivysaur no G14. 36 testes automatizados passaram. A configuração automática ainda precisa de validação em cena.
+
 ## 0.3.0 — 2026-12-17
 
 Mídia opcional para 338 dos 800 golpes, conforme os pacotes locais disponíveis. Prévia de 12 golpes para o mestre. Em Configurações → Pokémon DAS Bridge, ative “Golpes • completar mídia ausente” após conferir a prévia. A opção começa desligada. Sem mídia de terceiros no ZIP. 32 testes automatizados passaram. Validação em cena pendente.
