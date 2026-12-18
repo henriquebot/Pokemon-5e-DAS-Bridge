@@ -1,6 +1,8 @@
 # Pokémon DAS Bridge
 
-> **Novo na versão 0.2.0** — o mestre pode abrir **Atores → Criar Pokémon** para buscar uma forma, ajustar o nível e conferir a ficha antes de criar. Veja os [testes e limites](docs/Resultados-G1-G2.md).
+> **0.3.2** — G14 • Os 800 golpes têm efeitos associados por identificador, em 110 receitas compartilhadas. O Bridge registra os golpes reconhecidos diretamente no DAS Animations 0.19.0. Mídia automática ligada por padrão, com opção de desligar. Áreas seguem o DAS. Requer mídia instalada. 39 testes aprovados e 856 atividades conferidas no seletor do DAS. Reprodução em cena pendente. [Teste e cobertura](docs/Midia-G14.md).
+
+> **Versão 0.2.0** — o mestre pode abrir **Atores → Criar Pokémon** para buscar uma forma, ajustar o nível e conferir a ficha antes de criar. Veja os [testes e limites](docs/Resultados-G1-G2.md).
 
 ![Foundry VTT 14](https://img.shields.io/badge/Foundry_VTT-14.371-663399) ![D&D 5e](https://img.shields.io/badge/dnd5e-6.1.2-922B21) [![Release](https://img.shields.io/github/v/release/henriquebot/Pokemon-5e-DAS-Bridge)](https://github.com/henriquebot/Pokemon-5e-DAS-Bridge/releases/latest)
 

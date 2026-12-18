@@ -1,0 +1,39 @@
+name: Publicar Bridge 0.3.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-032.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --test
+          python3 tools/catalog.py
+          python3 tools/package.py
+          test "$(jq -r .version dist/module.json)" = 0.3.2
+      - name: Publicar pacote verificado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.3.2 dist/module.json dist/pokemon-das-bridge.zip --target "$GITHUB_SHA" --latest --title 'Pokémon DAS Bridge 0.3.2' --notes 'G14 • Os 800 golpes têm efeitos associados por identificador, em 110 receitas compartilhadas. O Bridge registra os golpes reconhecidos diretamente no DAS Animations 0.19.0. Mídia automática ligada por padrão, com opção de desligar. Áreas seguem o DAS. Requer mídia instalada. 39 testes aprovados e 856 atividades conferidas no seletor do DAS. Reprodução em cena pendente.'
+      - name: Conferir arquivos públicos do atualizador
+        run: |
+          for i in {1..8}; do
+            if curl -fsSL "$(jq -r .manifest dist/module.json)" -o /tmp/public.json &&
+               cmp dist/module.json /tmp/public.json &&
+               curl -fsSL "$(jq -r .download dist/module.json)" -o /tmp/public.zip &&
+               cmp dist/pokemon-das-bridge.zip /tmp/public.zip; then
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1

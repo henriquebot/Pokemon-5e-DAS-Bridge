@@ -1,3 +1,4 @@
+import {registerMoves} from "./das-media.mjs";
 import {ID,identify} from "./rules.mjs";
 import media from "./media-data.mjs";
 import {render} from "./media-recipes.mjs";
@@ -26,16 +27,14 @@ export async function freeChannel(act,modules){
       (modules.get("autoanimations")?.active&&!check.active))return false;
   }
   if(owner.by===null)return true;
-  // DAS 0.19 describe reports the JB2A recipe even when its strike renderer is off.
-  if(owner.by!=="jb2a")return false;
-  const sources=das.api.sources?.();
-  return sources?.domains?.strikes===false || sources?.off?.includes("jb2a")===true;
+  // Never re-enable a channel the GM turned off.
+  return false;
 }
 
 export function verdict(r,act){
   if(!r?.id||r.step!=="done"||r.cancelled||r.canceled||r.error||!r.plan||!act?.id)return;
   const item=act.item,rule=identify(item),entry=rule?.acts[act.id];
-  if(!entry||entry.power||entry.type!==act.type||r.source!==item.actor.uuid)return;
+  if(!entry||entry.power||!entry.type||entry.type!==act.type||r.source!==item.actor.uuid)return;
   const key=media[item.system.identifier]?.[act.id];
   if(!key||key==="-")return;
   const targets=new Map();
@@ -86,7 +85,7 @@ export function listener(play=render){
   };
 }
 
-const demos={"Ember":"ember","Flamethrower":"flame","Thunderbolt":"bolt","Water Gun":"water",
+const demos={"Razor Leaf":"leaf","Growl":"roar","Ember":"ember","Flamethrower":"flame","Thunderbolt":"bolt","Water Gun":"water",
   "Vine Whip":"vine","Tackle":"tackle","Sleep Powder":"sleep","Poison Powder":"poison",
   "Synthesis":"heal","Confuse Ray":"confuse","Skull Bash":"bash","Take Down":"slam"};
 
@@ -116,17 +115,20 @@ function previewMenu(){
   };
 }
 
+let refresh;
 export function registerMedia(){
   Hooks.once("init",()=>{
     if(game.world.id!==lab)return;
-    game.settings.register(ID,setting,{name:"Golpes • completar mídia ausente (G14)",
-      hint:"Somente quando o DAS não assumir o golpe. Habilite apenas com licenças adequadas à mesa.",
-      scope:"world",type:Boolean,default:false,config:true});
-    game.settings.registerMenu(ID,"previewMedia",{name:"Golpes Pokémon",label:"Prévia local dos 12 golpes",
+    game.settings.register(ID,setting,{name:"Golpes • efeitos automáticos (G14)",
+      hint:"Usa as mídias instaladas e as escolhas do DAS. Desmarque para remover as receitas do Bridge.",
+      scope:"world",type:Boolean,default:true,config:true,onChange:()=>refresh?.()});
+    game.settings.registerMenu(ID,"previewMedia",{name:"Golpes Pokémon",label:"Prévia local de 14 golpes",
       icon:"fa-solid fa-play",type:previewMenu(),restricted:true});
   });
   Hooks.once("ready",()=>{
-    if(game.world.id!==lab||!game.user.isGM)return;
+    if(game.world.id!==lab)return;
+    refresh=registerMoves();
+    if(!game.user.isGM)return;
     const handle=listener();
     Hooks.on("dnd5e-combat.resolution",r=>{void handle(r);});
   });

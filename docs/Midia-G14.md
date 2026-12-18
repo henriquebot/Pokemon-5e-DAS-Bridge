@@ -1,5 +1,17 @@
 # Mídia dos golpes no G14 • 17/12/2026
 
+## 0.3.2 · Efeitos automáticos
+
+G14 • Os 800 golpes têm efeitos associados por identificador, em 110 receitas compartilhadas. O Bridge registra os golpes reconhecidos diretamente no DAS Animations 0.19.0. Mídia automática ligada por padrão, com opção de desligar. Áreas seguem o DAS. Requer mídia instalada. 39 testes aprovados e 856 atividades conferidas no seletor do DAS. Reprodução em cena pendente.
+
+Atualize pelo Foundry e abra o G14. Confira em Configurações → Pokémon DAS Bridge → Golpes • efeitos automáticos (G14). Um valor salvo pelo mestre tem precedência. Com Ivysaur contra Squirtle, compare Vine Whip (vegetação ou corte), Razor Leaf (terra e projétil), Growl (onda) e Take Down (impacto no solo). Observe o resultado e o consumo de PP em dois clientes. A prévia local de 14 golpes usa a sequência do Bridge, que pode diferir da execução no DAS.
+
+O registro usa a API register com strikes para golpes reconhecidos dos atores no mundo e na cena. É refeito quando os itens são criados ou removidos. A API usa nomes normalizados globalmente. O Bridge descarta conflitos detectados com itens comuns e escolhas em itemChoices. Homônimos em compêndios fechados ou nomes traduzidos ainda podem conflitar. AA e BLFX mantêm sua prioridade no DAS. Sem alteração do Auto-Rec, das fichas ou da economia de ações. A escolha do arquivo depende do pacote local. O DAS trata áreas com molde em um canal separado. A sequência complementar só deve entrar se estiver livre.
+
+A tabela por atividade lista candidatos para a sequência complementar. O adaptador usa candidatos JB2A e PSFX para golpes no DAS, com alternativas por elemento e geometria. As 49 atividades Power e 11 sem tipo ficam de fora. Continuam valendo as restrições de destino do Bridge. Para conferir o seletor, execute node tools/check-das-media.mjs com o diretório module/scripts do DAS Animations f4b174d como argumento. Testes de seleção não confirmam reprodução, som e visibilidade nos clientes.
+
+## Histórico · 0.3.0
+
 Primeiro lote das etapas 08 e 09 na branch de desenvolvimento sobre 0.2.1. Ainda sem validação no Foundry. O ZIP de verificação não substitui a versão pública.
 
 ## Como conferir em menos de dois minutos

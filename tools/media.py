@@ -21,17 +21,21 @@ if len(sys.argv)>1:
 refs=json.loads(reference.read_text())
 special=dict(zip('ember flamethrower thunderbolt water-gun vine-whip tackle sleep-powder poison-powder synthesis confuse-ray skull-bash take-down'.split(),
                  'ember flame bolt water vine tackle sleep poison heal confuse bash slam'.split(),strict=True))
+special.update({'razor-leaf':'leaf','magical-leaf':'leaf','leaf-storm':'leaf',
+    'growl':'roar','roar':'roar','hyper-voice':'roar','screech':'roar','boomburst':'roar',
+    'struggle':'contact','power-whip':'vine','solar-beam':'sunbeam','solar-blade':'sunbeam',
+    'seed-bomb':'seed','leech-seed':'seed','bullet-seed':'seed','leaf-blade':'vine'})
 def recipe(k,a,r):
-    t=a['type']
-    if a.get('power') or a.get('intent','single')!='single':return '-'
-    if k in special:
-        return special[k] if t==dict(flame='save',sleep='save',poison='save',heal='heal').get(special[k],'attack') else '-'
-    if t=='heal' and r['C']=='Cura':return 'heal'
-    if t!='attack':return '-'
-    if r['C']=='Corpo a corpo' and r['I']=='contato':return 'contact'
-    if r['C'] in ('Projétil','Feixe') and r['I']=='projétil':
-        return dict(fire='ember',water='water',electric='bolt',ice='ice',psychic='mind',ghost='shadow',poison='toxic',dark='shadow').get(r['J'],'-')
-    return '-'
+    if a.get('power') or not a.get('type'):return '-'
+    if k in special:return special[k]
+    if a['type']=='heal' or r['C']=='Cura':return 'heal'
+    if re.search(r'(^|-)(bite|fang|crunch)($|-)',k):return 'bite'
+    if re.search(r'(^|-)(claw|scratch|slash|cut)($|-)',k):return 'claw'
+    mode='aura' if r['I']=='aura' else 'hit'
+    if r['I']=='projétil' or r['C'] in ('Feixe','Carga e disparo','Rajada'):mode='shot'
+    elif r['I']=='contato':mode='strike'
+    elif r['C'] in ('Área','Cone','Campo persistente'):mode='burst'
+    return mode+'-'+r['J']
 out={}
 counts=Counter()
 for k,m in sorted(index.items()):
@@ -39,7 +43,7 @@ for k,m in sorted(index.items()):
     acts={aid:recipe(k,a,r) for aid,a in m['acts'].items()}
     counts.update(acts.values())
     out[k]=acts
-assert sum(counts.values())==916
+assert sum(counts.values())==916 and all(set(v.values())-{"-"} for v in out.values())
 target=ROOT/'scripts/media-data.mjs'
 target.write_text('// tools/media.py • Mídia v2 • "-" = sem execução\nexport default '+json.dumps(out,sort_keys=True,separators=(',',':'))+';\n')
 print('moves',sum(any(v!='-' for v in acts.values()) for acts in out.values()),'activities',916-counts['-'],counts)
@@ -57,7 +61,7 @@ with (ROOT/'docs/catalogos/Midia-G14.csv').open('w',encoding='utf8',newline='') 
         for aid,key in acts.items():
             a=m['acts'][aid]
             phases=recipes[key] if key!='-' else []
-            state='condicional' if phases else 'Power' if a.get('power') else 'revisar atividade ou geometria'
+            state='condicional' if phases else 'Power' if a.get('power') else 'sem tipo'
             writer.writerow([k,m['id'],aid,a['type'],media[k]['C'],media[k]['I'],
                 int(k not in refs['missingJson']),int(k not in refs['missingAudioName']),key,
                 ' | '.join(p['kind'] for p in phases) or '—',

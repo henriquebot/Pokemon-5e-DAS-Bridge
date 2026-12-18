@@ -31,7 +31,7 @@ test("all pairs, auxiliary activities and family gates",()=>{
       assert.equal(verdict(r,act)?.key,key==="-"?undefined:key,k);
     }
   }
-  assert.equal(count,916);assert.equal(mapped,338);
+  assert.equal(count,916);assert.equal(mapped,856);
 });
 test("ordinary, wrong origin, wrong activity, miss, cancel, immune, heal at cap, saved",()=>{
   for(const change of [
@@ -126,4 +126,50 @@ test("undo while DAS ownership is pending suppresses the effect",async()=>{
   await handle({...r,step:"undone"});
   release({identifier:"ember",by:null});await playing;
   assert.equal(calls,0);
+});
+
+import {registerMoves,scopedStrikes,moveKeys,strikeFor} from "../scripts/das-media.mjs";
+test("DAS receives all 800 identifiers including the four different Ivysaur effects",()=>{
+  const items=Object.keys(data).map(k=>fixture(k).item);
+  const table=scopedStrikes(items);
+  assert.equal(Object.keys(table).length,800);
+  const seen=new Set();
+  for(const [id,recipe] of Object.entries(table)){
+    assert.ok(["shot","onTarget","heal"].includes(recipe.kind));
+    assert.ok(recipe.animation.length && recipe.animation.every(x=>x.startsWith("jb2a.")));
+    assert.ok((recipe.sound??recipe.castSound).startsWith("psfx."));
+    assert.equal(recipe, strikeFor(moveKeys.get(id)));
+    const key=id.replace(/[^a-z0-9]/g,"");
+    assert.ok(!seen.has(key));seen.add(key);
+    for(const [aid,a] of Object.entries(catalog[id].acts)){
+      if(a.power||!a.type)assert.equal(data[id][aid],"-");
+      else assert.equal(strikeFor(data[id][aid]),recipe);
+    }
+  }
+  assert.equal(new Set(["vine-whip","take-down","growl","razor-leaf"].map(id=>table[id].animation[0])).size,4);
+  assert.equal(table["razor-leaf"].kind,"shot");
+});
+test("do not override custom choices, unrelated names, or different origins",()=>{
+  const {item}=fixture("vine-whip");
+  assert.deepEqual(scopedStrikes([item],{"vine-whip":{none:true}}),{});
+  assert.deepEqual(scopedStrikes([item,{name:"Vine Whip",system:{identifier:"custom"}}]),{});
+  item._stats.compendiumSource="Compendium.other";
+  assert.deepEqual(scopedStrikes([item]),{});
+});
+test("default on in G14, register through DAS on player too, remove on opt out",()=>{
+  const {item}=fixture("razor-leaf");
+  const events={},calls=[];
+  let option;
+  const api={register:(id,table)=>{calls.push(table.strikes);return {errors:[]}},unregister:()=>calls.push(null)};
+  globalThis.canvas={};
+  globalThis.Hooks={once:(k,f)=>events[k]=f,on:()=>{}};
+  globalThis.foundry={applications:{api:{ApplicationV2:class {}}}};
+  globalThis.game={user:{isGM:false},world:{id:"g14-pokemon-5e"},items:[],actors:[{items:[item]}],
+    settings:{register:(_id,_key,opts)=>option=opts,registerMenu(){},get:()=>option.default},
+    modules:new Map([["darsh-animations",{active:true,version:"0.19.0",api}]])};
+  registerMedia();events.init();events.ready();
+  assert.equal(option.default,true);assert.equal(calls[0]["razor-leaf"].kind,"shot");
+  game.settings.get=()=>false;option.onChange(false);assert.equal(calls.at(-1),null);
+  game.settings.get=()=>true;option.onChange(true);assert.equal(calls.length,3);
+  assert.equal(registerMoves({...game,modules:new Map()}),undefined);
 });

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.3.2 — 2026-12-17
+
+G14 • Os 800 golpes têm efeitos associados por identificador, em 110 receitas compartilhadas. O Bridge registra os golpes reconhecidos diretamente no DAS Animations 0.19.0. Mídia automática ligada por padrão, com opção de desligar. Áreas seguem o DAS. Requer mídia instalada. 39 testes aprovados e 856 atividades conferidas no seletor do DAS. Reprodução em cena pendente.
+
 ## 0.3.1 — 2026-12-17
 
 Com Dylan’s Animated Tokens ativo, o Bridge desativa uma vez o espelhamento do Boss Loot Premium e do DAS Lumière, inclusive em mundos existentes. A opção afeta todos os tokens no respectivo escopo. Alterações posteriores são preservadas. O ajuste manual corrigiu a virada do Ivysaur no G14. 36 testes automatizados passaram. A configuração automática ainda precisa de validação em cena.
