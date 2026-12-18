@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {rules,definitions} from '../scripts/condition-data.mjs';
+import {rules,definitions,previewRules} from '../scripts/condition-data.mjs';
 import {decide,reason} from '../scripts/condition-rules.mjs';
 const r={step:'done',plan:{save:{dc:15}},attack:{roll:{natural:20}}};
 const target={save:{success:false,total:10},hit:true};
@@ -42,7 +42,7 @@ test("80 golpes com IDs canônicos e 7 condições",()=>{
   }
 });
 
-function setup(apply=false,world="g14-pokemon-5e",core="0.305.1"){
+function setup(apply=false,world="g14-pokemon-5e",core="0.305.1",key="sleep-powder"){
   const hooks={},docs=new Map(),gm={id:"gm",isGM:true};
   globalThis.Hooks={once:(k,f)=>hooks[k]=f,on:(k,f)=>hooks[k]=f};
   globalThis.fromUuidSync=k=>docs.get(k);
@@ -59,7 +59,7 @@ function setup(apply=false,world="g14-pokemon-5e",core="0.305.1"){
     async createEmbeddedDocuments(k,ds){
       for(const d of ds){this.effects.contents.push(d);this.statuses.add(d.statuses[0])}
     }};
-  const key="sleep-powder", rule=catalog[key], id=rules[key].act;
+  const rule=catalog[key], id=(rules[key]??previewRules[key]).act;
   const item={uuid:"origin",actor:src,type:"weapon",system:{identifier:key,type:{value:"pokemon"}},
     _stats:{compendiumSource:"Compendium.pokemon5e.pokemon_moves.Item."+rule.id},
     _source:{system:{activities:Object.fromEntries(Object.entries(rule.acts).map(([i,x])=>[i,{_id:i,type:x.type}]))}}};
@@ -114,4 +114,55 @@ test("Core 0.306.0 mostra simulação sem gravar, inclusive para salvaguarda bem
 });
 test("versão de Core desconhecida não conecta o observador",()=>{
   assert.ok(!setup(true,undefined,"0.300.0").hooks["dnd5e-combat.resolution"]);
+});
+
+test("14 prévias com atividade, limiar e salvaguarda encadeada por alvo",()=>{
+  assert.equal(Object.keys(previewRules).length,14);
+  for(const [key,{act,save,ids,gate}] of Object.entries(previewRules)){
+    const attack=!!save||typeof gate==="number";
+    const acts=catalog[key].acts;
+    assert.equal(acts[act].type,attack?"attack":"save",key);
+    if(save)assert.equal(acts[save].type,"save");
+    const plan={attack,save:{dc:15,chained:!!save,activity:"item."+save}};
+    const event={...r,plan,activity:"item."+act};
+    assert.deepEqual(decide(key,event,target),ids,key);
+    for(const extra of [{cancelled:true},{error:true},{step:"pending"},{plan:{}}])
+      assert.deepEqual(decide(key,{...event,...extra},target),[]);
+    for(const extra of [{hit:false},{unaffected:true},{canceled:true}])
+      assert.deepEqual(decide(key,event,{...target,...extra}),[]);
+    if(typeof gate==="number"){
+      for(const natural of [gate-1,gate,21])assert.deepEqual(decide(key,event,{hit:true,rerolled:{natural}}),natural===gate?ids:[]);
+    }else{
+      assert.deepEqual(decide(key,event,{hit:true}),[]);
+      assert.deepEqual(decide(key,event,{hit:true,save:{success:true}}),[]);
+      if(gate==="margem")assert.deepEqual(decide(key,event,{save:{success:false,total:11}}),[]);
+    }
+    if(save){
+      assert.deepEqual(decide(key,event,{save:target.save}),[]);
+      for(const extra of [{chained:false},{activity:"other."+save},{activity:"item."+act}])
+        assert.deepEqual(decide(key,{...event,plan:{attack,save:{...plan.save,...extra}}},target),[]);
+    }
+  }
+  assert.ok(reason("pk5eburned",{immune:["PKMNburned"]}));
+  assert.ok(reason("pk5eburned",{grace:["PKMNburned"]}));
+});
+
+test("prévia extra notifica só na simulação e nunca bloqueia efeito nativo",async()=>{
+  const messages=[];
+  globalThis.ui={notifications:{info:m=>messages.push(m)}};
+  try{
+    for(const apply of [false,true]){
+      const {hooks,a}=setup(apply,"g14-pokemon-5e","0.306.0","blaze-kick");
+      messages.length=0;
+      const event={id:"one",source:"src",activity:"act",plan:{attack:true},attack:{roll:{natural:18}},
+        targets:[{actor:"a",token:"token",hit:true}]};
+      for(const step of ["pending","done","done"]){
+        hooks["dnd5e-combat.resolution"]({...event,step});
+        if(step==="pending")assert.equal(hooks.preCreateActiveEffect?.({origin:"origin",parent:a,statuses:new Set(["pk5eburned"])}),undefined);
+      }
+      await new Promise(f=>setImmediate(f));
+      assert.equal(a.effects.contents.length,0);
+      assert.equal(messages.filter(m=>m.includes("pk5eburned")).length,apply?0:1);
+    }
+  }finally{delete globalThis.ui}
 });

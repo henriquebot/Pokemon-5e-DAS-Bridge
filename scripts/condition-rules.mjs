@@ -1,7 +1,15 @@
-import {rules,definitions} from './condition-data.mjs';
+import {rules,definitions,previewRules} from './condition-data.mjs';
 export const canonical=s=>String(s).toLowerCase().replace(/^pkmn/,'pk5e');
 export function decide(key,r,t,level){
- const rule=rules[key];
+ const rule=rules[key]??previewRules[key];
+ if(r.cancelled||r.canceled||r.error||t.error||t.cancelled||t.canceled)return [];
+ if(previewRules[key]){
+   if(rule.save){
+     const save=r.plan?.save;
+     if(!r.plan?.attack||t.hit!==true||save?.chained!==true||typeof r.activity!=="string"||
+       !r.activity.endsWith("."+rule.act)||save.activity!==r.activity.slice(0,-rule.act.length)+rule.save)return [];
+   }else if(typeof rule.gate==="number"?!r.plan?.attack:!r.plan?.save)return [];
+ }
  if(!rule || r.step!=='done'||t.unaffected||t.hit===false||r.plan?.heal||r.plan?.attack&&t.hit!==true)return [];
  let gate=rule.gate;
  if(key==='dizzy-punch'&&level>=17)gate=17;
@@ -21,8 +29,8 @@ export function reason(id,{current=[],feats=[],source=[],grace=[],immune=[],comb
  if(def.volatile&&!combat)return 'Volátil fora de combate';
  if(has.includes(id))return 'Já presente';
  if(!def.volatile&&has.some(x=>definitions[x]?.volatile===false))return 'Outra não volátil';
- if(grace.includes(id))return 'Proteção após cura';
- if(immune.includes(id)||def.immune.some(x=>feats.includes(x)))return 'Imunidade';
+ if(grace.map(canonical).includes(id))return 'Proteção após cura';
+ if(immune.map(canonical).includes(id)||def.immune.some(x=>feats.includes(x)))return 'Imunidade';
  if(!(id==='pk5epoisoned'&&source.includes('corrosion'))&&def.types.some(x=>feats.includes(x+'-type')))return 'Imunidade de tipo';
  return '';
 }

@@ -90,3 +90,21 @@ export const rules = {
   "zap-cannon": {"act":"PLYn52GfLNIzjAfw","gate":15,"ids":["pk5eparalyzed"]},
   "zen-headbutt": {"act":"fRVWUtxj6ZZdS8xu","gate":17,"ids":["pk5eflinched"]}
 };
+
+// Additional evidence only in simulation. Never suppress or create native effects for these.
+export const previewRules={
+  "blaze-kick":{act:"8V57h3p8ijqjPb6T",gate:18,ids:["pk5eburned"]},
+  confusion:{act:"S0VIhqOsvSNYakYf",gate:15,ids:["pk5econfused"]},
+  "freeze-dry":{act:"LaXsfPx48SIvEnOX",gate:19,ids:["pk5efrozen"]},
+  "ice-punch":{act:"qo34SxEvJgaxeNs8",gate:19,ids:["pk5efrozen"]},
+  "fire-blast":{act:"keDIzq7sJKxtZXA1",gate:"margem",ids:["pk5eburned"]},
+  flatter:{act:"cyTUkzrctBkdj7Uw",gate:"falha",ids:["pk5econfused"]},
+  swagger:{act:"EDt8MwdVHzJj25Zw",gate:"falha",ids:["pk5econfused"]},
+  "axe-kick":{act:"KFtW1hfBeJgkjMKx",save:"9N0LMeZzsffHZXX4",gate:"falha",ids:["pk5econfused"]},
+  "infernal-parade":{act:"sOvBLHzPQnF3iLMo",save:"4M11hoXz1KOqMpxI",gate:"falha",ids:["pk5eburned"]},
+  "mountain-gale":{act:"I9PG0WWfU90UCq4n",save:"Xb8MlO5x382LnjFo",gate:"falha",ids:["pk5eflinched"]},
+  nuzzle:{act:"SPceuOSiu2QtBXMJ",save:"eEXUHLsoOlAdVwuW",gate:"falha",ids:["pk5eparalyzed"]},
+  "pyro-ball":{act:"gPSZctvcAasDkjAv",save:"yYXuKejFFj1c7LuB",gate:"falha",ids:["pk5eburned"]},
+  "shell-side-arm":{act:"YbYjvIlPW8mBE1e3",save:"KehpnT5tldgQlnAz",gate:"falha",ids:["pk5epoisoned"]},
+  sludge:{act:"T14KVrWcenb70bTl",save:"oATgddcYrEIkSPFS",gate:"falha",ids:["pk5epoisoned"]}
+};

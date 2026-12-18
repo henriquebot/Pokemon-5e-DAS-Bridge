@@ -2,6 +2,8 @@
 
 ## Prioridade atual · 17/12/2026
 
+[18/12 • 06, 07 e 10](Campo-G14.md) · Ensaios de efeitos de turno, clima, terreno e golpes especiais. Validar os encadeamentos no G14 antes de ampliar a aplicação.
+
 [18/12 • G4, 06, 07, 10 e 11](Evolucao-G14.md) · Prévia de evolução e defesas na ficha em desenvolvimento. Passivas, multiacerto, dreno, recuo, captura e troca apenas em testes. Preservar os ensaios em cópias antes da ativação.
 
 [18/12 • Prévia G3 pela ficha](Previa-Progressao.md) · Simulação de PV, pontos e uma escolha de golpe por nível. Talentos integrados à simulação. Pendente confirmar a interface no G14, validar a evolução e testar gravações.

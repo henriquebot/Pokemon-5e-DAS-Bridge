@@ -19,23 +19,28 @@ export function defense(attack,defenders,features=[],filterRoll){
     preventExtraCritical:has(features,"battle-armor")||has(features,"shell-armor")};
 }
 
-const twice=new Set(["double-hit","double-kick"]);
-const combo=new Set(["bullet-seed","double-slap","fury-swipes"]);
-const recoil=new Set(["take-down","double-edge"]);
-const drain=new Set(["absorb","mega-drain","giga-drain"]);
-export function special({key,origin,activity,done,hits=[],checks=[],applied,features=[]}){
+const twice=new Set(["double-hit","double-kick","dual-chop","dual-wingbeat","gear-grind","twin-beam","twineedle"]);
+const three=new Set(["triple-kick","triple-dive","surging-strikes"]);
+const combo=new Set(["arm-thrust","bone-rush","bullet-seed","comet-punch","double-slap","fury-attack","fury-swipes",
+  "icicle-spear","pin-missile","rock-blast","spike-cannon","tail-slap","water-shuriken"]);
+const quarter=new Set(["take-down","double-edge","brave-bird","flare-blitz","head-charge","submission","volt-tackle","wild-charge","wood-hammer"]);
+const half=new Set(["head-smash","wave-crash"]);
+const drain=new Set(["absorb","mega-drain","giga-drain","bitter-blade","drain-punch","draining-kiss","horn-leech","leech-life"]);
+export const specialKeys=[...twice,...three,...combo,...quarter,...half,...drain,"population-bomb","oblivion-wing"];
+export function special({key,origin,activity,done,cancelled,canceled,error,hits=[],checks=[],applied,features=[]}){
   const rule=catalog[key];
-  if(done!==true||!rule?.acts||rule.acts[activity]?.type!=="attack"||
+  if(done!==true||cancelled||canceled||error||!rule?.acts||rule.acts[activity]?.type!=="attack"||
     origin!=="Compendium.pokemon5e.pokemon_moves.Item."+rule.id)return;
   if(!Array.isArray(hits)||!hits.length||hits.some(h=>typeof h!=="boolean"))return;
-  if(twice.has(key)||key==="triple-kick"){
-    const limit=twice.has(key)?2:3;
-    const stopped=limit===3&&hits.includes(false);
+  if(twice.has(key)||three.has(key)||key==="population-bomb"){
+    const limit=twice.has(key)?2:three.has(key)?3:10;
+    const stopped=key==="triple-kick"&&hits.includes(false);
     if(hits.length>limit||stopped&&hits.indexOf(false)!==hits.length-1)return;
     return {hits:hits.filter(Boolean).length,remaining:stopped?0:limit-hits.length};
   }
   if(hits.length!==1)return;
   if(combo.has(key)){
+    if(!Array.isArray(checks))return;
     if(!hits[0])return {hits:0,remaining:0};
     let count=has(features,"skill-link")?2:1;
     for(const roll of checks){
@@ -47,7 +52,8 @@ export function special({key,origin,activity,done,hits=[],checks=[],applied,feat
     return {hits:count,remaining:5-count};
   }
   if(!hits[0]||!Number.isSafeInteger(applied)||applied<0)return;
-  if(recoil.has(key))return {recoil:has(features,"rock-head")?0:Math.floor(applied/4)};
+  if(quarter.has(key)||half.has(key))return {recoil:has(features,"rock-head")?0:Math.floor(applied/(half.has(key)?2:4))};
+  if(key==="oblivion-wing")return {healing:applied};
   if(drain.has(key))return {healing:Math.floor(applied/2)};
 }
 

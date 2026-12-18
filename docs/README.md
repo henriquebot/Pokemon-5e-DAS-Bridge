@@ -1,5 +1,7 @@
 # Arquivo técnico do Pokémon DAS Bridge
 
+[Campo, passivas e golpes especiais](Campo-G14.md)
+
 [Evolução, tipagens e ensaios de combate e equipe](Evolucao-G14.md)
 
 [Prévia offline de G3, G4 e proteções](Previa-Progressao.md)

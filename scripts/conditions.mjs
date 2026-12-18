@@ -1,5 +1,5 @@
 import {ID,identify} from "./rules.mjs";
-import {rules,definitions} from "./condition-data.mjs";
+import {rules,definitions,previewRules} from "./condition-data.mjs";
 import {decide,reason,canonical} from "./condition-rules.mjs";
 
 const setting="applyConditions", lab="g14-pokemon-5e";
@@ -12,9 +12,9 @@ const flags=condition=>({[ID]:{condition}});
 const safeName=value=>String(value??"alvo").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const log=(...args)=>console.info(ID,"• condições",...args);
 
-function match(act){
+function match(act,preview=false){
   const item=act?.item,key=item?.system?.identifier;
-  if(act?.id && rules[key]?.act===act.id && identify(item))return key;
+  if(act?.id && (rules[key]??(preview?previewRules[key]:null))?.act===act.id && identify(item))return key;
 }
 
 function state(a,src){
@@ -65,7 +65,7 @@ function attach(apply){
   const handled=new Set(),pending=new Map();
   Hooks.on("dnd5e-combat.resolution",r=>{
     if(!active()||!r?.id||handled.has(r.id))return;
-    const act=resolve(r.activity),key=match(act);
+    const act=resolve(r.activity),key=match(act,!apply);
     if(!key||r.source!==act.item.actor?.uuid)return;
     const done=r.step==="done";
     if(apply){
@@ -161,7 +161,7 @@ export function registerConditions(){
       return;
     }
     const apply=game.settings.get(ID,setting);
-    log(Object.keys(rules).length,apply?"Aplicação ativa":"Simulação");
+    log(Object.keys(rules).length+(apply?0:Object.keys(previewRules).length),apply?"Aplicação ativa":"Simulação");
     attach(apply);
     if(active())globalThis.ui?.notifications?.info?.(apply?"Bridge • Condições ativas nos alvos":"Bridge • Condições em simulação");
   });
