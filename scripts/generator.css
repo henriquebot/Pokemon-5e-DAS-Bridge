@@ -53,3 +53,5 @@
 .pdb-career .career-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
 .pdb-career .career-moves label{flex:1 1 155px}
 .pdb-career select{max-width:100%}
+.pdb-career .career-evolution{display:grid;gap:6px;padding:10px;background:#e3f4ed;border-radius:6px;min-width:0}
+.pdb-career .career-evolution small{overflow-wrap:anywhere}

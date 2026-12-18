@@ -1,5 +1,7 @@
 # Arquivo técnico do Pokémon DAS Bridge
 
+[Evolução, tipagens e ensaios de combate e equipe](Evolucao-G14.md)
+
 [Prévia offline de G3, G4 e proteções](Previa-Progressao.md)
 
 [Auditoria de reaproveitamento no G14](Reuso-Pokemon-Assets-G14.md) · Responsabilidades, limites e roteiro de validação com os módulos do Dylan.

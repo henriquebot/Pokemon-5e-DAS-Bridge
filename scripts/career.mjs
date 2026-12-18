@@ -117,3 +117,12 @@ export function forecast(snapshot,target,choices={},forms=new Map()){
   }
   return {state:s,steps,costs};
 }
+
+// Intermediate state for the milestone UI only. forecast validates the original snapshot again.
+export function projectForm(state,level,choice,forms){
+  const projected=structuredClone(state);
+  requireThat(level===state.level+1&&level<=20,"Nível evolutivo inválido.");
+  transform(projected,level,choice,forms,[]);
+  projected.hp.max=hpAt(projected).total;
+  return projected;
+}

@@ -1,3 +1,5 @@
+import {typeSummary} from "./battle-preview.mjs";
+import {evolutionControls,evolutionData} from "./evolution.mjs";
 import {ID,identify} from "./rules.mjs";
 import {stats,species,eligible,hitPoints,feats,talents24,progress} from "./progression.mjs";
 import {forecast} from "./career.mjs";
@@ -42,7 +44,7 @@ export function snapshot(actor,doc,pool){
     check(rule,"Há um golpe sem origem ou atividade reconhecida.");
     moves.push({id:rule.id,name:item.name,struggle:item.system.identifier==="struggle",spent:item.system.uses?.spent??0});
   }
-  const form={id:f.form,stage:meta.stage,family:meta.family,min:meta.min,sr:meta.sr,die,moves:[]};
+  const form={id:f.form,defenses:typeSummary(meta.types),stage:meta.stage,family:meta.family,min:meta.min,sr:meta.sr,die,moves:[]};
   for(const m of meta.moves){
     const resolved=pool.get(m.id);
     if(Number.isInteger(m.level)&&resolved&&!resolved.blocked&&resolved.key!=="struggle")
@@ -107,10 +109,12 @@ export async function readSheet(actor,packs){
   const {talents,hidden}=await featureIndex(packs.get("pokemon5e.pokemon_features"),meta);
   const state=snapshot(actor,doc,pool);
   state.form.hidden=hidden.map(([id])=>id);
-  return {state,talents,hidden,omitted:ids.size-new Set(state.form.moves.map(m=>m.id)).size};
+  const {forms,missing}=await evolutionData(actor,doc,packs,state,pool);
+  check(supports(actor)&&actor.flags[ID].form===uuid,"Reabra a ficha para atualizar a prévia.");
+  return {state,talents,hidden,forms,missing,omitted:ids.size-new Set(state.form.moves.map(m=>m.id)).size};
 }
 
-export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
+export function drawPreview(root,{state:start,omitted,talents=[],hidden=[],forms=new Map(),missing=[]}){
   const node=(tag,parent,text)=>{
     const n=document.createElement(tag);
     if(text!==undefined)n.textContent=text;
@@ -129,8 +133,13 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
   }),start.level+1);
   const summary=node("strong",head);
   const reset=node("button",head,"Restaurar sugestões");reset.type="button";
-  node("small",root,"Somente prévia • Trocar o talento recalcula os pontos do marco. Efeitos de combate e evolução ficam de fora.");
+  node("small",root,"Somente prévia • Trocar o talento recalcula os pontos do marco. Sem gravação ou uso de itens.");
+  if(start.form.defenses?.length){
+    const info=node("details",root);node("summary",info,"Defesas de origem • apenas tipagem");
+    for(const line of start.form.defenses)node("div",info,line);
+  }
   if(!talents.length)node("small",root,"Catálogo de talentos indisponível. Simulação apenas com atributos.");
+  if(missing.length)node("small",root,"Formas não resolvidas na prévia • "+missing.length);
   if(omitted)node("p",root,omitted+" referência(s) indisponível(is) ou bloqueada(s) fora da seleção.");
   const status=node("p",root);status.setAttribute("role","status");
   const list=node("div",root);list.className="career-steps";
@@ -138,10 +147,19 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
   function update(){
     const scroll=list.scrollTop;
     list.replaceChildren();summary.textContent="";status.textContent="";
-    let s=start;
+    let prior=start;
     for(let n=start.level+1;n<=+level.value;n++){
       const row=node("section",list),c=choices[n]??={};
       const title=node("strong",row,"Nível "+n);
+      let s;
+      try{s=evolutionControls({s:prior,n,c,forms,row,node,select,update,labels});}
+      catch(e){
+        status.textContent="Nível "+n+" • "+e.message;
+        const clear=node("button",row,"Rever evolução");clear.type="button";
+        clear.onclick=()=>{delete c.evolve;update();};
+        list.scrollTop=scroll;return;
+      }
+      const hiddenOptions=s.form.hiddenRows??hidden;
       if(n%4===0){
         const feat=c.milestone?.feat;
         const options=availableTalents(s,n,talents);
@@ -153,7 +171,7 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
           menu.onchange=()=>{
             const selected=options.find(o=>o.feat===menu.value);
             c.milestone=selected?{feat:selected.feat,bonus:selected.bonuses[0]}:undefined;
-            c.hidden=selected?.feat===feats.hidden?hidden[0]?.[0]:undefined;
+            c.hidden=selected?.feat===feats.hidden?hiddenOptions[0]?.[0]:undefined;
             update();
           };
           if(feat&&(!active||!active.bonuses.includes(c.milestone.bonus))){
@@ -167,7 +185,7 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
             bonus.onchange=()=>{c.milestone={feat,bonus:bonus.value};update();};
           }
           if(feat===feats.hidden){
-            const ability=select(fields,"Habilidade oculta",hidden,c.hidden);
+            const ability=select(fields,"Habilidade oculta",hiddenOptions,c.hidden);
             ability.onchange=()=>{c.hidden=ability.value;update();};
           }
           if(feat===feats.armor)node("small",row,"AC Up • confira o bônus de CA na ficha após a aquisição.");
@@ -178,7 +196,7 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
         let suggestion;
         try{
           const milestone=feat?{feat,bonus:c.milestone.bonus}:undefined;
-          suggestion=forecast(s,n,{[n]:{milestone,hidden:c.hidden}}).steps[0].milestone.points;
+          suggestion=progress({...s.form,min:s.level,scores:s.scores},n,{[n]:milestone},{},s.taken).milestones[n].points;
         }catch(e){status.textContent="Nível "+n+" • "+e.message;list.scrollTop=scroll;return;}
         const delta=c.milestone?.points??suggestion;
         const available=budget-Object.values(delta).reduce((sum,x)=>sum+x,0);
@@ -202,8 +220,8 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
         }
       }
       try{
-        const result=forecast(s,n,{[n]:c}),step=result.steps[0];
-        s=result.state;
+        const result=forecast(prior,n,{[n]:c},forms),step=result.steps[0];
+        prior=result.state;s=prior;
         title.textContent+=" • "+step.max+" PV (+"+step.gain+") • "+s.moves.filter(m=>!m.struggle).length+"/"+step.slots+" golpes"+(step.damageTier?" • revisar dano":"");
       }catch(e){
         status.textContent="Nível "+n+" • "+e.message;
@@ -212,6 +230,7 @@ export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
         list.scrollTop=scroll;return;
       }
     }
+    const s=prior;
     summary.textContent="PV "+start.hp.value+"/"+start.hp.max+" → "+s.hp.value+"/"+s.hp.max+" • "+s.hp.temp+" temporários";
     status.textContent=stats.map((k,i)=>labels[i]+" "+s.scores[k]).join("   ·   ");
     list.scrollTop=scroll;

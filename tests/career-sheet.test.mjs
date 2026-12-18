@@ -119,6 +119,20 @@ test("interação simulada • redistribuir, trocar, restaurar e manter a fotogr
   first("career-head").children.at(-1).onclick();
   assert.equal(menu(0)[0].value,"");
   assert.deepEqual(input.state.taken,[]);
+  input.state.form.edges=[{to:"next",level:4,points:6,condition:"Dia",reviewed:true}];
+  input.forms.set("next",{id:"next",name:"Teste",min:4,sr:2,family:3,stage:2,die:8,moves:[],
+    normal:[["green","Verde"]],abilities:["green"],hidden:[],hiddenRows:[]});
+  drawPreview(root,input);
+  selects("career-evolution")[0].change("next");
+  assert.match(status(),/confirmar/);
+  selects("career-evolution")[1].change("yes");
+  assert.match(first("career-steps").children[0].children[0].textContent,/41 PV/);
+  assert.equal(menu(0)[0].children.some(o=>o.value===feats.hidden),false);
+  menu(0)[0].change(feats.extra);
+  assert.match(first("career-steps").children[0].children[0].textContent,/1\/5 golpes/);
+  selects("career-evolution")[0].change("");
+  assert.match(first("career-steps").children[0].children[0].textContent,/32 PV/);
+  assert.equal(input.state.evolutions.length,0);
 });
 
 import {featureIndex,availableTalents} from "../scripts/career-sheet.mjs";
