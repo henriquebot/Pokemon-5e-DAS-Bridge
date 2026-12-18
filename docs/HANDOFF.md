@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**17/12/2026 • [Prévia offline de G3, G4 e proteções](Previa-Progressao.md)**. Base 0.3.2. Cálculos isolados e 50 testes aprovados. A interface da ficha, o ensaio em cópias e a gravação continuam pendentes.
+
 **17/12/2026 · 0.3.2** · G14 • Os 800 golpes têm efeitos associados por identificador, em 110 receitas compartilhadas. O Bridge registra os golpes reconhecidos diretamente no DAS Animations 0.19.0. Mídia automática ligada por padrão, com opção de desligar. Áreas seguem o DAS. Requer mídia instalada. 39 testes aprovados e 856 atividades conferidas no seletor do DAS. Reprodução em cena pendente. [Teste no G14](Midia-G14.md). O mestre confirmou movimento normal na 0.3.1.
 
 **17/12/2026 · Próximo ensaio** · [Auditoria de reaproveitamento no G14](Reuso-Pokemon-Assets-G14.md). Antes de escrever código, testar o recurso existente no G14 em cópias. Registrar lacunas reproduzíveis. Começar por aparência e movimento, depois dano, equipe e captura. O F12 confirmou 22 fases com visuais registrados, sem teste de reprodução automática.

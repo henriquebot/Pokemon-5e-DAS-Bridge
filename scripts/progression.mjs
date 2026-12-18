@@ -68,11 +68,11 @@ export function distribute(scores,points,cap,weights){
   visit(0,points,{},0);
   return best;
 }
-export function progress(model,level,choices={},weights={}){
+export function progress(model,level,choices={},weights={},previous=[]){
   const {min,family,sr}=model;
   if(!Number.isInteger(min)||min<1||!Number.isInteger(level)||level<min||level>20||![1,2,3].includes(family)||!Number.isFinite(sr))
     throw Error("Confira a família e o nível mínimo ("+min+"–20).");
-  const scores={...model.scores}, milestones={},taken=[];
+  const scores={...model.scores}, milestones={},taken=[...previous];
   for(let k=min+1;k<=level;k++){
     if(k%4)continue;
     const {feat,points,bonus}=choices[k]??{}, cap=limit(k,sr);
