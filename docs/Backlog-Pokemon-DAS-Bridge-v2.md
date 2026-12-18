@@ -2,7 +2,7 @@
 
 ## Prioridade atual · 17/12/2026
 
-[18/12 • Prévia G3 pela ficha](Previa-Progressao.md) · Simulação de PV, pontos e uma escolha de golpe por nível. Pendente confirmar a interface no G14, integrar talentos e evolução e validar gravações.
+[18/12 • Prévia G3 pela ficha](Previa-Progressao.md) · Simulação de PV, pontos e uma escolha de golpe por nível. Talentos integrados à simulação. Pendente confirmar a interface no G14, integrar evolução e validar gravações.
 
 [Avanço offline de G3–G4 e 06/11](Previa-Progressao.md) · Cálculos em cópias de dados, sem ativação em jogo. Manter o ensaio dos fornecedores antes da integração à ficha.
 

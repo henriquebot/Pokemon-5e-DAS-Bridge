@@ -39,3 +39,17 @@ Na branch de desenvolvimento, o menu da ficha do Pokémon no G14 oferece **Simul
 **Limites** • Uma escolha de golpe por nível nesta tela, sem compra de talentos, evolução ou confirmação de escrita. A prévia não atualiza o dano de ficha. Ainda faltam reconciliação de efeitos e bônus, validação da ficha sintética, abertura em mesa como mestre e jogador e teste dos módulos opcionais. Nenhum botão de gravação foi conectado.
 
 **Verificação** • 55 testes Node, incluindo leitura parcial, perda de acesso e interação simulada. Chromium isolado com dados fictícios, larguras de 360 e 610 px, verificou redistribuição de pontos, barra cheia, troca e restauração sem rolagem horizontal. O teste não carregou o Foundry nem seu tema.
+
+## 18/12/2026 • Talentos na prévia G3
+
+A prévia agora consulta o índice de pokemon5e.pokemon_features, usa a mesma pasta do gerador e filtra pelos 18 IDs revisados em talents24. Os nomes vêm do pack instalado. Os níveis 4, 8, 12, 16 e 20 oferecem apenas opções compatíveis com o histórico dos marcos do Bridge, os atributos e a forma. Se o índice estiver indisponível, os atributos continuam acessíveis. O cálculo reaproveita progress e forecast. As versões de referência do G14 permaneceram iguais.
+
+Escolher um talento custa dois pontos e recalcula a sugestão de pontos desse marco. O bônus próprio de atributo é separado. Gifted exige nível 10 e só aparece no próximo marco elegível. Hidden Ability depende de uma referência oculta resolvida na biografia original. Extra Move aumenta a capacidade antes do aprendizado do nível e admite duas aquisições. O contador não inclui Struggle. Remover uma vaga ocupada sinaliza a necessidade de revisão e não apaga golpes.
+
+**Ensaio em cópias quando autorizado**
+
+1. Simule do nível 3 ao 12 com quatro golpes. Escolha Extra Move no 4 e aprenda um golpe sem esquecer outro. No 8 escolha novamente e confira seis vagas. No 12 confira que a terceira compra não aparece.
+2. No 12 selecione Gifted e alterne o bônus. Confira CON, PV máximos e dano preservado. Restaure as sugestões e confira a habilidade oculta em uma forma compatível.
+3. Feche e confirme que não houve alterações no ator. Talentos incluídos manualmente fora do histórico, traduções sem marcador Hidden na origem, mudanças de CA, itens e efeitos de combate ainda exigem revisão. O cálculo não grava a escolha nem equipa itens.
+
+**Verificação** • 59 testes Node. Interação simulada em Chromium com dados fictícios a 360 e 610 px, incluindo barra cheia após retirada de Extra Move, troca de habilidade oculta, Gifted e restauração. Catálogo, ZIP e seletor DAS conferidos. Sem execução no Foundry ou nova publicação.

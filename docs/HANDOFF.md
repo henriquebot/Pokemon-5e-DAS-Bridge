@@ -1,5 +1,7 @@
 # G14 • Pokémon DAS Bridge
 
+**18/12/2026 • [Talentos na prévia G3](Previa-Progressao.md)**. Filtro dos 18 IDs revisados, bônus e vagas por nível. 59 testes Node. Somente simulação, ainda sem ensaio no G14.
+
 **18/12/2026 • [Simular subida de nível](Previa-Progressao.md)**. Prévia G3 na ficha em desenvolvimento. Sem gravação ou nova versão. 55 testes Node e interação com dados fictícios em Chromium. Ainda falta conferir no G14.
 
 **17/12/2026 • [Prévia offline de G3, G4 e proteções](Previa-Progressao.md)**. Base 0.3.2. Cálculos isolados e 50 testes aprovados. A interface da ficha, o ensaio em cópias e a gravação continuam pendentes.

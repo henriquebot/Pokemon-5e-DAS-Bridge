@@ -1,5 +1,5 @@
 import {ID,identify} from "./rules.mjs";
-import {stats,species,eligible,hitPoints} from "./progression.mjs";
+import {stats,species,eligible,hitPoints,feats,talents24,progress} from "./progression.mjs";
 import {forecast} from "./career.mjs";
 import {describe} from "./recommend.mjs";
 
@@ -56,6 +56,39 @@ export function snapshot(actor,doc,pool){
   return s;
 }
 
+// Names come from the installed pack. Eligibility uses the same rules as G1/G2.
+export async function featureIndex(pack,meta){
+  const talents=[],hidden=[];
+  try{
+    const index=await pack.getIndex({fields:["folder"]});
+    const options=new Set(meta.options.filter(o=>o.kind==="Item"&&/hidden/i.test(o.name)).map(o=>o.id));
+    for(const row of index){
+      if(!row.name)continue;
+      if(row.folder==="pxsWeOtqt975XpgF"&&Object.hasOwn(talents24,row._id))
+        talents.push([row._id,row.name]);
+      if(options.has(row._id))hidden.push([row._id,row.name]);
+    }
+  }catch{return {talents:[],hidden:[]};}
+  return {talents:talents.sort((a,b)=>a[1].localeCompare(b[1],"pt-BR")),hidden};
+}
+
+export function availableTalents(s,n,talents){
+  const options=[];
+  if(n!==s.level+1||n%4!==0)return options;
+  for(const [feat,name] of talents){
+    if(!Object.hasOwn(talents24,feat)||feat===feats.hidden&&!s.form.hidden?.length)continue;
+    const attrs=talents24[feat];
+    const bonuses=(attrs.length?attrs:[undefined]).filter(bonus=>{
+      try{
+        progress({...s.form,min:s.level,scores:s.scores},n,{[n]:{feat,bonus}},{},s.taken);
+        return true;
+      }catch{return false;}
+    });
+    if(bonuses.length)options.push({feat,name,bonuses});
+  }
+  return options;
+}
+
 export async function readSheet(actor,packs){
   check(supports(actor),"Prévia indisponível para esta ficha.");
   const uuid=actor.flags[ID].form;
@@ -71,11 +104,13 @@ export async function readSheet(actor,packs){
       if(row?.id===id)pool.set(id,row);
     }catch{ /* A missing move must not prevent the HP preview. */ }
   }));
+  const {talents,hidden}=await featureIndex(packs.get("pokemon5e.pokemon_features"),meta);
   const state=snapshot(actor,doc,pool);
-  return {state,omitted:ids.size-new Set(state.form.moves.map(m=>m.id)).size};
+  state.form.hidden=hidden.map(([id])=>id);
+  return {state,talents,hidden,omitted:ids.size-new Set(state.form.moves.map(m=>m.id)).size};
 }
 
-export function drawPreview(root,{state:start,omitted}){
+export function drawPreview(root,{state:start,omitted,talents=[],hidden=[]}){
   const node=(tag,parent,text)=>{
     const n=document.createElement(tag);
     if(text!==undefined)n.textContent=text;
@@ -94,7 +129,8 @@ export function drawPreview(root,{state:start,omitted}){
   }),start.level+1);
   const summary=node("strong",head);
   const reset=node("button",head,"Restaurar sugestões");reset.type="button";
-  node("small",root,"Somente prévia • Sem evolução ou novos talentos. A ficha original permanece intacta.");
+  node("small",root,"Somente prévia • Trocar o talento recalcula os pontos do marco. Efeitos de combate e evolução ficam de fora.");
+  if(!talents.length)node("small",root,"Catálogo de talentos indisponível. Simulação apenas com atributos.");
   if(omitted)node("p",root,omitted+" referência(s) indisponível(is) ou bloqueada(s) fora da seleção.");
   const status=node("p",root);status.setAttribute("role","status");
   const list=node("div",root);list.className="career-steps";
@@ -107,17 +143,49 @@ export function drawPreview(root,{state:start,omitted}){
       const row=node("section",list),c=choices[n]??={};
       const title=node("strong",row,"Nível "+n);
       if(n%4===0){
-        const budget=5-s.form.family;
+        const feat=c.milestone?.feat;
+        const options=availableTalents(s,n,talents);
+        const active=options.find(o=>o.feat===feat);
+        if(talents.length){
+          const fields=node("div",row);fields.className="career-moves career-talents";
+          const menu=select(fields,"Talento • custo de 2 pontos",[["","Somente atributos"],
+            ...options.map(o=>[o.feat,o.name])],feat??"");
+          menu.onchange=()=>{
+            const selected=options.find(o=>o.feat===menu.value);
+            c.milestone=selected?{feat:selected.feat,bonus:selected.bonuses[0]}:undefined;
+            c.hidden=selected?.feat===feats.hidden?hidden[0]?.[0]:undefined;
+            update();
+          };
+          if(feat&&(!active||!active.bonuses.includes(c.milestone.bonus))){
+            status.textContent="Nível "+n+" • A escolha anterior ficou inválida. Revise o talento.";
+            const clear=node("button",row,"Retirar talento");clear.type="button";
+            clear.onclick=()=>{delete c.milestone;delete c.hidden;update();};
+            list.scrollTop=scroll;return;
+          }
+          if(active?.bonuses[0]){
+            const bonus=select(fields,"Atributo +1",active.bonuses.map(k=>[k,labels[stats.indexOf(k)]]),c.milestone.bonus);
+            bonus.onchange=()=>{c.milestone={feat,bonus:bonus.value};update();};
+          }
+          if(feat===feats.hidden){
+            const ability=select(fields,"Habilidade oculta",hidden,c.hidden);
+            ability.onchange=()=>{c.hidden=ability.value;update();};
+          }
+          if(feat===feats.armor)node("small",row,"AC Up • confira o bônus de CA na ficha após a aquisição.");
+          if(feat===feats.dual)node("small",row,"Ambidextrous • permite um segundo item. Nenhum item equipado.");
+        }
+        const budget=5-s.form.family-(feat?2:0);
         const bar=node("div",row);bar.className="career-points";
         let suggestion;
-        try{suggestion=forecast(s,n).steps[0].milestone.points;}
-        catch(e){status.textContent="Nível "+n+" • "+e.message;list.scrollTop=scroll;return;}
+        try{
+          const milestone=feat?{feat,bonus:c.milestone.bonus}:undefined;
+          suggestion=forecast(s,n,{[n]:{milestone,hidden:c.hidden}}).steps[0].milestone.points;
+        }catch(e){status.textContent="Nível "+n+" • "+e.message;list.scrollTop=scroll;return;}
         const delta=c.milestone?.points??suggestion;
         const available=budget-Object.values(delta).reduce((sum,x)=>sum+x,0);
-        node("small",row,(c.milestone?"Manual":"Sugestão")+" • "+budget+" pontos • saldo "+available);
-        for(const [i,k] of stats.entries()){
+        node("small",row,(c.milestone?.points?"Manual":"Sugestão")+" • "+budget+" pontos • saldo "+available);
+        if(budget)for(const [i,k] of stats.entries()){
           const input=select(bar,labels[i]+" "+s.scores[k],Array.from({length:budget+1},(_,j)=>[j,"+"+j]),delta[k]??0);
-          input.onchange=()=>{c.milestone={points:{...delta,[k]:+input.value}};update();};
+          input.onchange=()=>{c.milestone={...c.milestone,points:{...delta,[k]:+input.value}};update();};
         }
       }
       const known=s.moves.filter(m=>!m.struggle);
@@ -136,7 +204,7 @@ export function drawPreview(root,{state:start,omitted}){
       try{
         const result=forecast(s,n,{[n]:c}),step=result.steps[0];
         s=result.state;
-        title.textContent+=" • "+step.max+" PV (+"+step.gain+")"+(step.damageTier?" • revisar dano":"");
+        title.textContent+=" • "+step.max+" PV (+"+step.gain+") • "+s.moves.filter(m=>!m.struggle).length+"/"+step.slots+" golpes"+(step.damageTier?" • revisar dano":"");
       }catch(e){
         status.textContent="Nível "+n+" • "+e.message;
         const clear=node("button",row,"Refazer este nível");clear.type="button";
