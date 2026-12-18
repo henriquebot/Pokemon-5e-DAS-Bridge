@@ -2,6 +2,8 @@
 
 ## Prioridade atual · 17/12/2026
 
+[18/12 • Prévia G3 pela ficha](Previa-Progressao.md) · Simulação de PV, pontos e uma escolha de golpe por nível. Pendente confirmar a interface no G14, integrar talentos e evolução e validar gravações.
+
 [Avanço offline de G3–G4 e 06/11](Previa-Progressao.md) · Cálculos em cópias de dados, sem ativação em jogo. Manter o ensaio dos fornecedores antes da integração à ficha.
 
 [Auditoria de reaproveitamento no G14](Reuso-Pokemon-Assets-G14.md) · Testar primeiro os três módulos opcionais em cópias. Priorizar G1–G2 (forma com apelido, oito direções e retrato manual), depois 01–04 e 08–09 (movimento e impacto único), por fim 10 (equipe, campo e captura). Não desenvolver animação de caminhada, diálogos, pesca ou colisões no Bridge. Manter 05–07 e 11. O item 12 inclui regressão com e sem os opcionais. Nenhuma compatibilidade em cena presumida.

@@ -41,3 +41,15 @@
  .pdb-shell .pdb-stats{grid-template-columns:repeat(3,1fr)}
  .pdb-shell footer{gap:5px}
 }
+
+.pdb-career{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;font:14px/1.45 system-ui;color:#163047;background:#f3f6f8;padding:14px;overflow:auto}
+.pdb-career .career-head,.pdb-career .career-moves{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pdb-career label{display:grid;gap:3px;font-size:12px;font-weight:600;min-width:0}
+.pdb-career :is(select,button){width:auto;background:white;color:#163047;border:1px solid #99acb6;border-radius:5px;min-height:32px;padding:3px 7px}
+.pdb-career button{cursor:pointer;color:white;background:#00685f}
+.pdb-career p{margin:0;font-weight:600;color:#155453}
+.pdb-career .career-steps{overflow:auto;min-height:130px}
+.pdb-career section{display:grid;gap:8px;padding:12px;background:white;border-left:4px solid #00796d;margin-bottom:10px}
+.pdb-career .career-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+.pdb-career .career-moves label{flex:1 1 155px}
+.pdb-career select{max-width:100%}

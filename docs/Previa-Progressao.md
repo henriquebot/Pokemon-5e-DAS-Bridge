@@ -23,3 +23,19 @@ A [matriz de regressão](../tests/passive-preview.test.mjs) cruza 309 identifica
 ## Repetição
 
 Execute os três comandos de CONTRIBUTING.md. Para conferir também o seletor, use `node tools/check-das-media.mjs CAMINHO_DARSH_ANIMATIONS/module/scripts` com a versão 0.19.0. Nesta rodada passaram 50 testes Node e a montagem do pacote de verificação com 22 arquivos. Sem versão nova nesta branch.
+
+## 18/12/2026 • Prévia de nível na ficha
+
+Na branch de desenvolvimento, o menu da ficha do Pokémon no G14 oferece **Simular subida de nível**. A ação usa o mesmo [controle de cabeçalho do D&D usado pelo DAS Homebrew](https://github.com/Darshyne/darsh-homebrew/blob/a6a4ce2/module/scripts/header-controls.mjs#L40). O formato segue a [API do Foundry 14.371](https://foundryvtt.com/api/v14/functions/hookEvents.getHeaderControlsApplicationV2.html). As sete versões de módulos e sistema consultadas seguem iguais às da conferência de 17/12. A prévia não chama os botões do fornecedor, não inicia usos de atividade e não altera dados de ficha.
+
+**Escopo** • Ficha de NPC criada pelo Bridge, com posse, origem confirmada, histórico do esquema 1, sem evolução anterior e abaixo de 20. A prévia lê a classe, fotografia atual dos atributos e PV, golpes mantidos e PP gastos. Consulta a biografia da forma original e só os golpes por nível. Uma referência ausente é omitida. Divergência de nível, marcos, origem, ganho histórico ou PV máximos suspende o cálculo. A prévia considera os atributos preparados ao abrir a janela. Reabra após qualquer alteração e confira sem bônus temporários de atributo.
+
+**Ensaio curto em cópia quando autorizado**
+
+1. Na ficha de nível 3, abra o menu e selecione **Simular subida de nível**. Escolha 8. Confira os marcos 4 e 8 e o lembrete de dano no 5.
+2. Retire os pontos sugeridos no 4 e coloque dois em CON. Observe o saldo e os PV. Para o exemplo com 27 PV máximos e CON 12, o nível 4 deve atingir 36 com CON 14.
+3. Com quatro vagas ocupadas, escolha um golpe novo. Confira o aviso, escolha o golpe a substituir e veja os PP já gastos. Use **Restaurar sugestões** e feche. A ficha deve continuar no nível 3.
+
+**Limites** • Uma escolha de golpe por nível nesta tela, sem compra de talentos, evolução ou confirmação de escrita. A prévia não atualiza o dano de ficha. Ainda faltam reconciliação de efeitos e bônus, validação da ficha sintética, abertura em mesa como mestre e jogador e teste dos módulos opcionais. Nenhum botão de gravação foi conectado.
+
+**Verificação** • 55 testes Node, incluindo leitura parcial, perda de acesso e interação simulada. Chromium isolado com dados fictícios, larguras de 360 e 610 px, verificou redistribuição de pontos, barra cheia, troca e restauração sem rolagem horizontal. O teste não carregou o Foundry nem seu tema.

@@ -20,3 +20,5 @@ Hooks.once("ready",()=>{
 import {registerSpriteSettings,applySpriteSettings} from "./sprite-settings.mjs";
 Hooks.once("init",()=>registerSpriteSettings());
 Hooks.once("ready",()=>applySpriteSettings());
+import {registerCareer} from "./career-sheet.mjs";
+Hooks.once("ready",registerCareer);
