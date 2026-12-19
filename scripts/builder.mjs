@@ -141,7 +141,9 @@ export function preview(form,state){
   }
   data.name=state.nickname?.trim()||raw.name;
   data.prototypeToken.name=data.name;
-  if(state.portrait)data.prototypeToken.texture.src=raw.img;
+  const customPortrait=typeof state.customPortrait==="string"?state.customPortrait.trim():"";
+  if(customPortrait)data.img=customPortrait;
+  if(state.portrait)data.prototypeToken.texture.src=customPortrait||raw.img;
   data.folder=state.folder||null;
   delete data._id;
   delete data.ownership;

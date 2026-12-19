@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {species,normalize,eligible,progress,hitPoints,feats,limit,capacity,stats} from "../scripts/progression.mjs";
 import {average,chance,expected,rank,project} from "../scripts/recommend.mjs";
-import {permission,create} from "../scripts/builder.mjs";
+import {permission,create,preview} from "../scripts/builder.mjs";
 const scores=Object.fromEntries(stats.map(s=>[s,12]));
 const model={min:1,scores,family:3,sr:.5,die:6,history:{1:"max"},base:10};
 test("01 • acentos, fração, UUID terminal e seções de aprendizado",()=>{
@@ -71,4 +71,21 @@ test("13 • limites de Extra Move",()=>{
   const m={feat:feats.extra};
   assert.equal(progress(model,8,{4:m,8:m}).slots,6);
   assert.throws(()=>progress(model,12,{4:m,8:m,12:m}));
+});
+
+test("Retrato manual mantém o token original, salvo quando solicitado",()=>{
+  const raw={name:"Bulbasaur",img:"original.webp",prototypeToken:{texture:{src:"sprite.webp"}},system:{
+    abilities:Object.fromEntries(stats.map(key=>[key,{value:12}])),
+    attributes:{hp:{max:7,value:7},ac:{flat:10}}
+  },items:[{type:"class",system:{levels:1,hd:{denomination:"d6"},advancement:[{type:"HitPoints",value:{1:"max"}}]}}]};
+  const feature={_id:"feature",name:"Padrão"};
+  const form={raw,meta:{min:1,hp:14,stage:1,sr:.5,family:3,moves:[]},options:[{doc:feature}],natures:[feature],talents:[],moves:[],gear:[],uuid:"Actor.fixture"};
+  raw.system.attributes.hp.value=14;
+  const state={level:1,seed:"teste",origin:"Selvagem",profile:"Equilibrado",auto:false};
+  const appearance=s=>{const {data}=preview(form,{...state,...s});return [data.img,data.prototypeToken.texture.src];};
+  assert.deepEqual(appearance({}),["original.webp","sprite.webp"]);
+  assert.deepEqual(appearance({customPortrait:" novo.webp "}),["novo.webp","sprite.webp"]);
+  assert.deepEqual(appearance({customPortrait:"novo.webp",portrait:true}),["novo.webp","novo.webp"]);
+  assert.deepEqual(appearance({customPortrait:" ",portrait:true}),["original.webp","original.webp"]);
+  assert.equal(raw.img,"original.webp");
 });

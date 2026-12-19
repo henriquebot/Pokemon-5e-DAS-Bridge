@@ -80,6 +80,17 @@ export function registerBuilder(){
         finally{this.busy=false;this.root.inert=false;}
         return;
       }
+      if(op==="pick-portrait"){
+        const Picker=foundry.applications.apps.FilePicker.implementation;
+        new Picker({type:"image",current:s.customPortrait||this.sourceForm?.raw.img||"",callback:path=>{
+          if(this.state!==s||!this.root?.isConnected||this.root.dataset.page!=="detail"||this.busy)return;
+          s.customPortrait=typeof path==="string"?path.trim():"";
+          this.draw();
+          this.root.querySelector('[data-op="pick-portrait"]')?.focus();
+        }}).render({force:true});
+        return;
+      }
+      if(op==="clear-portrait")delete s.customPortrait;
       if(op==="reroll")s.seed=seed();
       if(op==="lock")s.locks=s.locks.includes(id)?s.locks.filter(x=>x!==id):[...s.locks,id];
       if(op==="unlock"){s.locks=[];s.choices={};s.power={};s.gear=[];delete s.nature;delete s.ability;}
@@ -126,7 +137,7 @@ export function registerBuilder(){
           return select("feat:"+k,"Atributos ou talento · custo 2",[["","Atributos"],...options],choice.feat||"")+
             (allowed.length?select("bonus:"+k,"Bônus do talento +1",allowed.map(a=>[a,labels[a]]),choice.bonus??allowed[0]):"");
         };
-        const title='<header><img alt="" src="'+esc(f.raw.img)+'"><div><small>#'+meta.number+' · '+esc(meta.types.map(t=>t.name).join(" / "))+'</small><h2>'+esc(f.raw.name)+'</h2>SR '+meta.sr+' · Nível mínimo '+meta.min+' · Estágio '+meta.stage+'/'+meta.family+'</div></header>';
+        const title='<header><img alt="" src="'+esc(v?.data.img??f.raw.img)+'"><div><small>#'+meta.number+' · '+esc(meta.types.map(t=>t.name).join(" / "))+'</small><h2>'+esc(f.raw.name)+'</h2>SR '+meta.sr+' · Nível mínimo '+meta.min+' · Estágio '+meta.stage+'/'+meta.family+'</div></header>';
         const main=field("level","Nível",s.level,'type="number" min="'+meta.min+'" max="20"')+select("origin","Origem",["Selvagem","Treinador","Inicial"],s.origin)+select("profile","Perfil",profiles,s.profile);
         const options=select("nature","Natureza",[["","Automática · d100"],...named(f.natures)],s.nature||"")+select("ability","Habilidade",[["","Automática"],...f.options.filter(o=>o.doc&&!o.hidden).map(o=>[o.id,o.name])],s.ability||"");
         const gear=s.origin==="Treinador"?f.gear.map(g=>'<label><input type="checkbox" data-key="gear" value="'+g._id+'" '+(s.gear.includes(g._id)?"checked":"")+'>'+esc(g.name)+' · '+(g.name==="Leftovers"?"sustentação":"golpes de luta")+' · cópia do compêndio, efeito a conferir</label>').join(""):"";
@@ -139,7 +150,7 @@ export function registerBuilder(){
           milestones+='<div class="pdb-row"><b>Nível '+k+' · saldo '+(budget-Object.values(points).reduce((a,b)=>a+b,0))+'</b>'+featOptions(k,choice)+'<div class="pdb-stats">'+stats.map(a=>field("point:"+k+":"+a,labels[a],points[a]??0,'type="number" min="0" max="'+budget+'"')).join("")+'</div>'+button("reset","Recalcular marco",'data-id="'+k+'"')+'</div>';
         }
         article.innerHTML=title+'<div class="pdb-grid">'+main+'</div>'+(error?'<p class="pdb-alert" role="alert">'+esc(error)+'</p>':this.summary(v))+
-          '<div class="pdb-grid">'+options+'</div>'+detail("personal","Identidade, sorteio e equipamento",'<div class="pdb-grid">'+extra+'</div>'+gear)+
+          '<div class="pdb-grid">'+options+'</div>'+detail("personal","Identidade, sorteio e equipamento",'<div class="pdb-grid">'+extra+'</div><div class="pdb-grid">'+button("pick-portrait","Escolher retrato")+(s.customPortrait?button("clear-portrait","Restaurar retrato original"):"")+'</div>'+gear)+
           (milestones?detail("points","Melhorias por nível",milestones+"Talentos sem política validada ficam indisponíveis."):"")+
           (v?this.moves(v):"")+detail("source","Fontes e restrições",esc(meta.evolution)+'<p>TM e ovo exigem origem comprovada. As faixas da espécie só entram após o nível mínimo.</p>'+meta.moves.filter(x=>!eligible(meta.moves,meta.min,s.level).some(y=>y.id===x.id)).map(x=>esc(x.name+" · "+x.section)).join(", "))+
           '<label><input data-key="auto" type="checkbox" '+(s.auto?"checked":"")+'>Equipar e sincronizar na HUD</label>'+button("unlock","Restaurar sugestões");
